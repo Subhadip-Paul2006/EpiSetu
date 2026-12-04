@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "gh",
+      "args": ["api", "--help"],
+      "disabled": true,
+      "description": "Placeholder only. Configure an approved GitHub MCP server locally; scope tokens to the repository."
+    },
+    "sqlite_fts5": {
+      "command": "python",
+      "args": ["-m", "episetu.mcp_sqlite"],
+      "disabled": true,
+      "description": "Planned read-only MCP adapter for a local SQLite FTS5 index; implementation and allowlist required."
+    }
+  }
+}

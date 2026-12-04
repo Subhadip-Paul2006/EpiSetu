@@ -1,0 +1,6 @@
+{
+  "project": "EpiSetu",
+  "permissions": {"local_files": "workspace", "network": "ask", "shell": "ask"},
+  "models": {"clinical": "MedGemma 2 E4B", "intake": "Gemma 4 E4B", "embedding": "EmbeddingGemma 2"},
+  "note": "Project metadata only; actual Codex permissions and model routing are controlled by the host."
+}
