@@ -1,0 +1,5 @@
+# Data model and FHIR
+
+**Current: Scaffolded.** `SeizureLog` requires timezone-aware `occurred_at`, language `hi|bn|en`, and patient description; optional duration and flags describe a report. It is not a complete ILAE schema or longitudinal provenance model. `seizure_observation` creates a preliminary Observation with narrative text; `draft_bundle` emits generic `type: collection`. No profile validator exists.
+
+Preserve patient/caregiver report, clinician-confirmed fact, model-extracted draft, retrieved evidence, calculated result, approved content, and exported resource as separate provenance states. Minimize identifiers and retain timezone and original language. Future mapping needs a specified FHIR R4 version, exact current NRCeS/ABDM profiles, terminology, required resource graph, and validator. Structural JSON is not FHIR validation; generic FHIR validity is not profile conformance. Require human approval before export. See [privacy](../security/PRIVACY_AND_THREAT_MODEL.md) and [FHIR skill](../../.agents/skills/fhir-r4-interoperability/SKILL.md).

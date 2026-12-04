@@ -1,0 +1,13 @@
+# Safety case
+
+**Claim:** this documentation describes safeguards and gaps; it does not establish clinical safety. Do not use the prototype for care decisions. The deterministic checker is narrow and unvalidated.
+
+| Hazard | Existing evidence / mitigation | Verification gap / residual risk |
+|---|---|---|
+| Urgent event proceeds normally | Checks ongoing with supplied duration ≥300 seconds, repetition without recovery, breathing concern, injury concern; wrapper short-circuits | Missing duration can evade first rule; no full triage, clinical validation, tests, or reviewed multilingual script |
+| Narrative mistaken for diagnosis | Schema docstring calls it patient-reported; Observation labels event as reported | No confirmation/provenance workflow |
+| Unsafe medicine/taper guidance | No feature in current code | No interaction policy or red-team tests |
+| Unsupported retrieved claim | FTS5 only | No citation/abstention subsystem |
+| Unreviewed export | Draft serializer | No approval persistence or profile validator |
+
+No severity/likelihood scores: hazard analysis and clinical evidence are absent. A qualified clinical safety owner and bilingual review are required but not identified. Emergency wording needs clinician-approved sources and English/Hindi/Bengali parity review. Suicidal-ideation handling is not designed. See [boundaries](CLINICAL_AND_REGULATORY_BOUNDARIES.md) and [tests](../evaluation/TEST_MATRIX.md).

@@ -1,0 +1,3 @@
+# Portable project defaults only; no model, permissions, hooks, or MCP configured.
+[agents]
+max_concurrent_threads_per_session = 3
