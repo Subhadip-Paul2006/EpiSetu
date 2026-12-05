@@ -1,3 +1,3 @@
 # FHIR export
 
-Use this workflow when packaging an approved, clinician-reviewed seizure log as an HL7 FHIR R4 JSON bundle. Read `fhir-config.md`, map only confirmed fields, construct resources with `episetu.schemas.abdm_fhir`, run `.codex/hooks/validate-fhir.sh`, then run a profile-aware validator against NRCeS ABDM v6.5.0 before exchange. Do not include identifiers without explicit authorization.
+Historical draft workflow, not an active export capability. For the retained Python reference, `episetu.schemas.abdm_fhir` creates only a preliminary Observation and generic collection Bundle. The target TypeScript mapper is Phase 7. Read `fhir-config.md`; require consent, authorization, clinician approval, exact current guide/profile version and profile-aware validation before any exchange. `.codex/hooks/validate-fhir.sh` checks only structure. Do not include identifiers without explicit authorization.

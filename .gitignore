@@ -11,3 +11,4 @@ __pycache__/
 models/
 data/private/
 .codex/settings.local.json
+.tgcloud/

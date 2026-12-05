@@ -6,7 +6,7 @@
 |---|---|
 | Intended purpose/users | Research direction in [product brief](../product/PRODUCT_BRIEF.md); no validated use |
 | Stakeholders / PPI | Not documented |
-| Model/checkpoint/hash/terms | None integrated; candidate names unverified |
+| Model/checkpoint/hash/terms | None integrated; some candidate artifact existence verified, but project terms/suitability and hashes remain pending |
 | Prompts/runtime | Not implemented |
 | Corpus/version/license | No corpus included |
 | Data/synthetic cohort | Three small synthetic cases; not longitudinal |

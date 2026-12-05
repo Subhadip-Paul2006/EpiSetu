@@ -9,5 +9,9 @@
 | Unsafe medicine/taper guidance | No feature in current code | No interaction policy or red-team tests |
 | Unsupported retrieved claim | FTS5 only | No citation/abstention subsystem |
 | Unreviewed export | Draft serializer | No approval persistence or profile validator |
+| Ambiguous prescription becomes schedule | No prescription workflow exists | Protected OCR, source verification, clinician clarification and explicit confirmation required |
+| Reminder mistaken for dose or silently shifted | No reminder engine exists | Deterministic schedule, acknowledgement, DST and outage tests required |
+| Remote provider receives identifiers | No privacy gateway exists | Fail-closed redaction and provider review required before egress |
+| Telegram response routed to wrong person | No bot or identity store exists | Per-patient authorization and wrong-recipient tests required |
 
-No severity/likelihood scores: hazard analysis and clinical evidence are absent. A qualified clinical safety owner and bilingual review are required but not identified. Emergency wording needs clinician-approved sources and English/Hindi/Bengali parity review. Suicidal-ideation handling is not designed. See [boundaries](CLINICAL_AND_REGULATORY_BOUNDARIES.md) and [tests](../evaluation/TEST_MATRIX.md).
+No severity/likelihood scores: hazard analysis and clinical evidence are absent. A qualified clinical safety owner and bilingual review are required but not identified. Emergency wording needs clinician-approved sources and English/Hindi/Bengali parity review. Urgent response must not depend on remote model/GPU availability. Suicidal-ideation handling is not designed. See [boundaries](CLINICAL_AND_REGULATORY_BOUNDARIES.md) and [tests](../evaluation/TEST_MATRIX.md).

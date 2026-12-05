@@ -10,7 +10,7 @@
       "command": "python",
       "args": ["-m", "episetu.mcp_sqlite"],
       "disabled": true,
-      "description": "Planned read-only MCP adapter for a local SQLite FTS5 index; implementation and allowlist required."
+      "description": "Disabled legacy Python FTS5 placeholder; module absent. Not the proposed TypeScript/Telegram retrieval adapter."
     }
   }
 }

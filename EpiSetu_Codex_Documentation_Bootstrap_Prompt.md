@@ -1,6 +1,10 @@
+# SUPERSEDED HISTORICAL BOOTSTRAP PROMPT
+
+This file preserves the original Python-first/local-first research brief as provenance. **Do not execute its instructions as current repository policy.** Its Google ADK/Python application, FastAPI, local-first production and Pydantic application mandates were superseded by [AGENTS.md](AGENTS.md), [ADR-0006](docs/adr/ADR-0006-TELEGRAM-TYPESCRIPT-MIGRATION.md), and the [current architecture](docs/architecture/SYSTEM_ARCHITECTURE.md). Future work must use the TypeScript-first Telegram target and maintain implementation-status and clinical/privacy boundaries. Historical source claims below require fresh primary-source verification before use.
+
 # Codex Master Prompt — EpiSetu Documentation, Agent Governance & Guardrail Blueprint
 
-> **Use:** Paste this entire prompt into Codex from the root of `Subhadip-Paul2006/EpiSetu`.
+> **Historical use only:** Do not paste or execute this prompt. Follow `AGENTS.md` and ADR-0006.
 >
 > **Scope:** Documentation and Codex project-governance scaffolding only. Do not implement product features, model integrations, database migrations, or UI functionality in this task.
 

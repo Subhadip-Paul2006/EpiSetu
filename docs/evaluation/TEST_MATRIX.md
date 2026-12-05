@@ -15,6 +15,12 @@ No test files or test runner were found. Every case is **Missing** until written
 | T-HITL-01 | Unauthorized export blocked | Missing; approval absent |
 | T-FHIR-01 | References/profile invalidity | Missing; profile validator absent |
 | T-PRIV-01 | Redaction/log minimization | Missing; production logging absent |
-| T-OPS-01 | Offline/failure/retry behavior | Missing; app runtime absent |
+| T-OPS-01 | Remote outage, bounded retry, idempotency and recovery | Missing; app runtime absent |
+| T-CONSENT-01 | Onboarding transitions, guardian/role and withdrawal | Missing |
+| T-PRIV-02 | Identifier/image redaction, uncertain cases and provider egress | Missing |
+| T-RX-01 | Missing/ambiguous prescription fields and source regions | Missing |
+| T-REM-01 | Time zone/DST, snooze, duplicate, outage and acknowledgement | Missing |
+| T-LOAD-01 | Ten simultaneous synthetic conversations and separate heavy-job load | Missing |
+| T-VOICE-01 | EN/HI/BN STT/TTS and code-mixed meaning/pronunciation | Missing |
 
 See [strategy](EVALUATION_STRATEGY.md) and [development](../operations/LOCAL_DEVELOPMENT.md).

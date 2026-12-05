@@ -1,6 +1,6 @@
 # ADR-0001: Local-first architecture
 
-- Status: **Proposed**
+- Status: **SUPERSEDED for primary application architecture by [ADR-0006](ADR-0006-TELEGRAM-TYPESCRIPT-MIGRATION.md)**; historical privacy/offline findings retained
 - Date: 2026-12-05
 
 ## Context

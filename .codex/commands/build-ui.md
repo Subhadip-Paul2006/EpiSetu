@@ -1,3 +1,3 @@
 # Build UI
 
-No frontend is included in this foundation. When one is added, install its pinned dependencies, run its test and production build commands, and package only generated static assets. Keep patient data out of build artifacts.
+No Telegram bot or frontend exists. When Phase 1 adds a TypeScript project, use a pinned manifest/lockfile, test compiled JavaScript against Telegram Serverless's supported module layout and V8 SDK, and package only reviewed artifacts. Mini App endpoints are only for authenticated Mini App calls, not assumed external callbacks. Keep patient data out of builds.

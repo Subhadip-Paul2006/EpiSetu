@@ -1,6 +1,6 @@
 # User journeys
 
-These are target journeys. The only implemented workflow is a Python wrapper around one injected intake callable; no UI or persistence exists.
+These are proposed Telegram journeys, not implemented. The only implemented workflow is a Python reference wrapper around one injected intake callable; no Telegram UI, consent, persistence or remote inference exists.
 
 ```mermaid
 sequenceDiagram
@@ -18,4 +18,4 @@ sequenceDiagram
  Note over H: Persistence/export approval is planned
 ```
 
-**Active logging:** original description, language, time, observer, uncertainty; no diagnosis. **Post-remission:** display clinician-confirmed schedule only; never create or modify it. **Neurologist:** review missing fields, contradictions, sources, timestamps before export. **Clinic IT/FDE:** discover offline constraints, device/data boundary, approved content, and recovery needs before synthetic demo. See [requirements](REQUIREMENTS.md), [clinic playbook](../operations/CLINIC_DEPLOYMENT_PLAYBOOK.md), and [workflow](../architecture/AGENT_WORKFLOW.md).
+**Onboarding:** welcome/limitations, consent, role and language, age/guardian requirement, time zone, interaction and reminder preferences, review and activation; withdrawal is supported in the target. **Active logging:** original description, language, time, observer, uncertainty; no diagnosis. **Medication:** controlled upload and source-grounded extraction remain drafts until clarification and explicit confirmation; deterministic reminders never imply a dose was taken. **Post-remission:** display clinician-confirmed instructions only; never create or modify them. **Neurologist:** review missing fields, contradictions, sources and timestamps before export. **Clinic IT/FDE:** discover Telegram, vault, remote provider and recovery boundaries before a synthetic demo. See [requirements](REQUIREMENTS.md), [onboarding/reminders](../architecture/ONBOARDING_AND_REMINDERS.md), and [workflow](../architecture/AGENT_WORKFLOW.md).

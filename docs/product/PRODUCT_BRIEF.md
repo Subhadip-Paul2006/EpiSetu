@@ -1,14 +1,14 @@
 # Product brief
 
-**Status: Scaffolded research prototype.** EpiSetu explores organizing patient/caregiver reports into clinician-reviewable pre-visit material. It is not a complete end-user product.
+**Status: Python reference scaffold; target product PROPOSED.** EpiSetu (Epilepsy Setu / Epilepsy Bridge) explores a consent-based, Telegram-first, English/Hindi/Bengali voice and text support platform for epilepsy journaling, confirmed medication reminders, trusted education, and clinician-reviewable pre-visit material. It is not a complete end-user product.
 
 | Persona | Need | Boundary |
 |---|---|---|
-| Patient | Record own event description/context | No diagnosis or treatment direction |
+| Patient with current epilepsy or prior diagnosis/clinician-confirmed remission | Record own event description/context and review confirmed reminders | No diagnosis or treatment direction |
 | Caregiver | Preserve witnessed sequence and uncertainty | Observation is not a diagnosis |
 | Neurologist | Review concise history with provenance | Human remains decision-maker |
-| Clinic IT / FDE | Understand local data and integration boundaries | No real-PHI deployment authorization |
+| Clinic IT / FDE | Understand Telegram, remote inference and vault boundaries | No real-PHI deployment authorization |
 
-Modes: active event journaling; post-remission check-ins with only clinician-confirmed taper information; clinician pre-visit review. The value proposition is clearer longitudinal history, not automated decisions. Non-goals include diagnosis, definitive classification, signal analysis, autonomous triage, medication/taper recommendations, individualized recurrence risk, and certification claims.
+Proposed modes: consent-based onboarding; manually confirmed medication records and deterministic reminders; event, sleep and side-effect journaling; post-remission check-ins displaying only clinician-confirmed instructions; bounded cited education; caregiver help; clinician pre-visit review. Voice input/output and prescription extraction require separate protected processing. The value proposition is clearer longitudinal history and support, not automated decisions. Non-goals include diagnosis, definitive classification, signal analysis, autonomous triage, medication/taper recommendations, individualized recurrence risk, and certification claims.
 
 Success measures are proposed: provenance completeness, missing-data visibility, safe bypass ordering, evidence traceability, and clinician usability. All need a defined protocol and measurement. See [requirements](REQUIREMENTS.md), [journeys](USER_JOURNEYS.md), and [current capabilities](../../README.md).

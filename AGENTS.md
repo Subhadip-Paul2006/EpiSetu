@@ -1,18 +1,15 @@
 # EpiSetu repository instructions
 
-EpiSetu is a local-first, multilingual epilepsy journaling and clinician pre-visit documentation research prototype. The checkout is a small scaffold; consult [system architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) before describing capabilities.
+EpiSetu (Epilepsy Setu / Epilepsy Bridge) is a proposed multilingual, voice-enabled epilepsy journaling and patient-support research platform. The intended primary interface is a Telegram bot. This checkout contains only a small Python reference scaffold; no Telegram application, TypeScript runtime, remote inference, reminder service, or deployment exists. See [architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) and [migration report](docs/governance/MIGRATION_REPORT.md).
 
 ## Working rules
-- Treat source/tests as truth for implementation, official primary sources for external claims, and label intended direction or inference.
-- Keep patient/caregiver reports, clinician-confirmed facts, model-extracted drafts, retrieved evidence, calculated results, approvals, and exports distinct.
-- Deterministic safety checks precede every model, retrieval, mutation, or external tool. Never add diagnosis, definitive classification, medication/taper recommendations, individualized relapse predictions, physiological-signal analysis, or autonomous triage.
-- Synthetic or approved public data only. Never add PHI, raw recordings, secrets, or identifying logs. Do not claim clinical safety, regulatory status, certification, or production readiness.
-- Use Python 3.11+ conventions, type hints, small testable functions, and timezone-aware datetimes. Pydantic v2 is used where applicable. Do not claim unconfigured tooling exists.
-- Update docs when behavior, intended use, data flow, safety, or external evidence changes. Verify links and status labels.
-- Preserve existing work. No commits, pushes, deployments, remote changes, dependencies, or weights for docs work.
-- Use specialized Codex agents only for bounded review; the primary agent owns integration. Agents never make clinical decisions or bypass gates.
-
-See [safety case](docs/clinical/SAFETY_CASE.md), [architecture](docs/architecture/SYSTEM_ARCHITECTURE.md), [evaluation](docs/evaluation/EVALUATION_STRATEGY.md), and [local development](docs/operations/LOCAL_DEVELOPMENT.md).
+- Treat source and executed tests as implementation truth. Treat official primary sources as external-claim evidence; label proposals and uncertainty. Keep patient/caregiver reports, clinician-confirmed instructions, model drafts, retrieved evidence, calculations, approvals, and exports distinct.
+- Use TypeScript-first conventions for future application work: explicit types, small testable deterministic services, validated inputs, timezone-aware instants plus named user time zones. Compile/bundle compatible JavaScript for Telegram Serverless. Node.js may be used for local tooling or separate services; do not assume Node APIs, arbitrary packages, filesystem, cron, or native modules in Telegram's V8 runtime.
+- Run deterministic input, consent, authorization, privacy, and clinical safety gates before every model, retrieval, mutation, or external tool, including retries. Emergency-related responses must not depend on an LLM. Never add autonomous diagnosis, definitive seizure classification, prescribing, medication or taper advice, individualized risk prediction, signal interpretation, or autonomous triage.
+- Send sensitive material to remote services only through an approved privacy boundary. No raw prescriptions or recordings to public third-party models for redaction. Use synthetic or approved public data only; never add PHI, recordings, secrets, or identifying logs. No claim of clinical safety, regulatory status, certification, accuracy, or production readiness.
+- Keep provider and framework choices replaceable. Remote inference and durable scheduling must work independently of the developer laptop. Python may remain in isolated reference, evaluation, OCR, or model-serving components when justified.
+- Update relevant docs and status labels when behavior, intended use, data flow, safety, or external evidence changes. Verify links and claims. Use bounded specialist agents or skills for review only when useful; the primary agent owns integration, and agents never make clinical decisions or bypass gates.
+- Preserve existing work. Do not commit, push, deploy, provision services, install dependencies, download weights, or use real patient data for docs work.
 
 ## Done criteria
-Report exact changes, checks run, unresolved evidence, and repository status. Never report unrun tests as passing.
+Report exact changes, checks actually run, unresolved evidence, and repository status. Do not report unrun tests as passing. Read [safety](docs/clinical/SAFETY_CASE.md), [evaluation](docs/evaluation/EVALUATION_STRATEGY.md), and [development](docs/operations/LOCAL_DEVELOPMENT.md) for detail.
