@@ -22,6 +22,8 @@ export interface Session {
   timeZone: string | null;
   lastCallbackId: string | null;
   resumeStage: Stage | null;
+  deleteResumeStage: Stage | null;
+  promptToken: string | null;
 }
 
 export interface StateRepository {

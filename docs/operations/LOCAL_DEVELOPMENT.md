@@ -12,7 +12,7 @@ npm test
 npm run check
 ```
 
-`npm run check` type-checks, builds, scans emitted module paths/imports and JavaScript syntax, then runs Node's built-in test runner. Generated `tgcloud/` files are reproducible and Git-ignored. They include `schema.js`, `handlers/message.js`, `handlers/callback_query.js`, and `lib/*.js`. Tests use an in-memory repository and synthetic Telegram-shaped payloads; they do not access Telegram, an AI provider, or a real SQLite database. Local check success is not cloud validation.
+`npm run check` type-checks, builds, scans emitted module paths/imports and JavaScript syntax, then runs Node's built-in test runner. Generated `tgcloud/` files are reproducible and Git-ignored. They include `schema.js`, `handlers/message.js`, `handlers/callback_query.js`, and `lib/*.js`. Tests use an in-memory repository plus a temporary file-backed restart fixture and synthetic Telegram-shaped payloads; they do not access Telegram, an AI provider, or a real SQLite database. Local check success is not cloud validation.
 
 Optional preserved Python reference setup (not part of Phase 1):
 
