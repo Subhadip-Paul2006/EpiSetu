@@ -1,6 +1,6 @@
 # Evaluation strategy
 
-**Status: Planned; no test suite, CI, benchmark, or results found.** `eval/synthea_gen.py` returns three small synthetic schema instances, not a longitudinal cohort.
+**Status:** Phase 1 has a local Node test suite for synthetic onboarding and transport state. It is not a clinical, multilingual accuracy, Telegram cloud, or load benchmark. No CI or clinical evaluation exists. `eval/synthea_gen.py` still returns three small Python synthetic schema instances, not a longitudinal cohort.
 
 | Tier | Measures | Gate |
 |---|---|---|

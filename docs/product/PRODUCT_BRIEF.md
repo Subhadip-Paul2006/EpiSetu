@@ -1,6 +1,6 @@
 # Product brief
 
-**Status: Python reference scaffold; target product PROPOSED.** EpiSetu (Epilepsy Setu / Epilepsy Bridge) explores a consent-based, Telegram-first, English/Hindi/Bengali voice and text support platform for epilepsy journaling, confirmed medication reminders, trusted education, and clinician-reviewable pre-visit material. It is not a complete end-user product.
+**Status: local synthetic-only Phase 1 Telegram onboarding plus Python reference scaffold; target clinical product PROPOSED.** EpiSetu (Epilepsy Setu / Epilepsy Bridge) explores a consent-based, Telegram-first, English/Hindi/Bengali voice and text support platform for epilepsy journaling, confirmed medication reminders, trusted education, and clinician-reviewable pre-visit material. It is not a complete end-user product.
 
 | Persona | Need | Boundary |
 |---|---|---|

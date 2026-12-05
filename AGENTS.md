@@ -1,6 +1,6 @@
 # EpiSetu repository instructions
 
-EpiSetu (Epilepsy Setu / Epilepsy Bridge) is a proposed multilingual, voice-enabled epilepsy journaling and patient-support research platform. The intended primary interface is a Telegram bot. This checkout contains only a small Python reference scaffold; no Telegram application, TypeScript runtime, remote inference, reminder service, or deployment exists. See [architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) and [migration report](docs/governance/MIGRATION_REPORT.md).
+EpiSetu (Epilepsy Setu / Epilepsy Bridge) is a proposed multilingual, voice-enabled epilepsy journaling and patient-support research platform. The intended primary interface is a Telegram bot. This checkout now contains a **local, synthetic-only Phase 1 TypeScript Telegram foundation** alongside the preserved Python reference scaffold. It has no verified Telegram cloud runtime, remote inference, clinical records, reminder service, or deployment. See [architecture](docs/architecture/SYSTEM_ARCHITECTURE.md), [Phase 0 migration](docs/governance/MIGRATION_REPORT.md), and [Phase 1 report](docs/governance/PHASE_1_IMPLEMENTATION_REPORT.md).
 
 ## Working rules
 - Treat source and executed tests as implementation truth. Treat official primary sources as external-claim evidence; label proposals and uncertainty. Keep patient/caregiver reports, clinician-confirmed instructions, model drafts, retrieved evidence, calculations, approvals, and exports distinct.

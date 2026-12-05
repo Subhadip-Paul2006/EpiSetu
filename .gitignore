@@ -12,3 +12,5 @@ models/
 data/private/
 .codex/settings.local.json
 .tgcloud/
+/tgcloud/
+node_modules/

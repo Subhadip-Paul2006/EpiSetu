@@ -1,8 +1,20 @@
 # Local development
 
-**Verified checkout facts:** no `package.json`, TypeScript config, lockfile, Telegram scaffold, formatter, linter, CI, or tests are present. The retained Python reference has `requirements.txt` and Pydantic v2 APIs. Python 3.11+ applies to that reference only, not the proposed application.
+**Phase 1 local baseline:** Node.js 22.23.2 and npm 10.9.8 were available. `package.json` pins TypeScript 5.9.3 (Apache-2.0) as the only development dependency; `package-lock.json` makes installation reproducible. `tsconfig.json` enables strict checking and emits ES2022 JavaScript from `src/` to ignored `tgcloud/`. The [Node.js release page](https://nodejs.org/en/about/previous-releases) lists v22 as LTS; Telegram's [Serverless guide](https://core.telegram.org/bots/serverless/) documents Node 18+ for its CLI and a separate V8 runtime for bot modules. No Telegram CLI package, token, cloud project, formatter, linter or CI is configured.
 
-Optional Python reference setup (not executed here; installs dependencies only if deliberately chosen for separate reference work):
+PowerShell local setup and checks (synthetic data only):
+
+```powershell
+npm ci --ignore-scripts
+npm run typecheck
+npm run build
+npm test
+npm run check
+```
+
+`npm run check` type-checks, builds, scans emitted module paths/imports and JavaScript syntax, then runs Node's built-in test runner. Generated `tgcloud/` files are reproducible and Git-ignored. They include `schema.js`, `handlers/message.js`, `handlers/callback_query.js`, and `lib/*.js`. Tests use an in-memory repository and synthetic Telegram-shaped payloads; they do not access Telegram, an AI provider, or a real SQLite database. Local check success is not cloud validation.
+
+Optional preserved Python reference setup (not part of Phase 1):
 
 ```powershell
 py -3.11 -m venv .venv
@@ -11,4 +23,4 @@ python -m pip install -r requirements.txt
 python -m eval.synthea_gen
 ```
 
-The final command exists in source and prints synthetic examples; it does not start an app. No SQLite database path is configured. Target TypeScript work in Phase 1 must introduce a pinned package manifest, lockfile, compile step emitting compatible `tgcloud/` JavaScript, synthetic update tests and documented runtime checks. Node.js is local tooling, not the Telegram V8 runtime. Do not run Telegram login, push or migrate during this docs phase. Do not use real data or install weights. See [README](../../README.md) and [deployment](DEPLOYMENT.md).
+The Python command prints three synthetic examples and does not start the bot. `requirements.txt` remains for reference/research code. Do not run authenticated `tgcloud push` or `migrate` in this phase. Do not use real data or install model weights. See [README](../../README.md), [Phase 1 report](../governance/PHASE_1_IMPLEMENTATION_REPORT.md), and [deployment](DEPLOYMENT.md).

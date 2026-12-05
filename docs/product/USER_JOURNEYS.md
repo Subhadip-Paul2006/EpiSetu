@@ -1,6 +1,6 @@
 # User journeys
 
-These are proposed Telegram journeys, not implemented. The only implemented workflow is a Python reference wrapper around one injected intake callable; no Telegram UI, consent, persistence or remote inference exists.
+Phase 1 implements a local synthetic-only Telegram onboarding journey with consent, language, role, age and time zone; cloud persistence is unverified. Clinical journaling and the journeys below remain proposed. The Python safety wrapper remains a separate reference; no remote inference exists.
 
 ```mermaid
 sequenceDiagram

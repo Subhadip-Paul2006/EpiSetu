@@ -3,7 +3,7 @@
 EpiSetu is a research prototype. Keep changes small and consistent with [clinical boundaries](docs/clinical/CLINICAL_AND_REGULATORY_BOUNDARIES.md).
 
 ## Setup and checks
-Follow [local development](docs/operations/LOCAL_DEVELOPMENT.md). The target application is TypeScript-first with Telegram-compatible JavaScript artifacts, but no package manifest, build, formatter, linter, CI, or test suite is configured. `requirements.txt` is retained for the Python reference only. Do not claim unrun checks pass.
+Follow [local development](docs/operations/LOCAL_DEVELOPMENT.md). Phase 1 has a pinned TypeScript manifest, lockfile, build and Node test suite; formatter, linter and CI are not configured. `requirements.txt` is retained for the Python reference only. Run `npm run check` and record the actual result. Do not claim unrun checks pass.
 
 ## Data and safety
 Use synthetic or approved public data only. Never submit patient records, PHI, raw voice recordings, credentials, tokens, or identifying logs. Do not add model weights. Clinical wording, sources, and language-parity claims need qualified review and evidence. Do not add diagnosis, medication/taper direction, or individualized risk output.

@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-The Python reference scaffold has a Pydantic `SeizureLog`, narrow deterministic safety rules, a wrapper that checks those rules before one injected callable, a SQLite FTS5 lexical helper, draft FHIR serializers, and three synthetic examples. It has no app server, bot, UI, durable patient store, model adapter, full agent graph, approval persistence, dense index, profile validator, or deployment.
+Phase 1 adds local TypeScript `src/` code compiled to ignored `tgcloud/` JavaScript: message and callback-query handlers; deterministic command routing; consent-first onboarding; provisional English/Hindi/Bengali text; an in-memory repository tested with synthetic Telegram-shaped updates; and a Telegram SQLite adapter using documented SDK query/raw-parameter APIs. No cloud execution, schema migration, persistence after a real platform restart, or concurrency guarantee has been verified. The existing Python reference scaffold retains its Pydantic `SeizureLog`, narrow deterministic safety rules and wrapper, FTS5 helper, draft FHIR serializers, and three synthetic examples. There is no clinical store, model adapter, full agent graph, dense index, profile validator, or deployment.
 
 ## Target direction — PROPOSED, not implemented
 
@@ -41,7 +41,7 @@ Consent, authorization, safety, and privacy checks must precede each model, retr
 | Retrieval | Versioned approved corpus, lexical/semantic candidates, provenance and citation checks |
 | Evaluation | Synthetic load, multilingual safety, reliability, privacy and clinical review |
 
-TypeScript is the application development language. [Telegram Serverless](https://core.telegram.org/bots/serverless/) deploys plain `.js` modules inside `tgcloud/`: flat `handlers/` by update type, flat Mini App `endpoints/`, nested `lib/`, and `schema.js`; `tgcloud.jsonc` is project config. A TypeScript build must emit compatible `.js` into the deployed layout. Mini App endpoints authenticate Mini App callers and are not assumed to receive arbitrary external callbacks. The runtime is V8, not Node.js; test imports, SDK use, bundling, file handling and resource limits before selection. Node.js is suitable for local tooling or separately hosted services. No platform scaffold is in this repository.
+TypeScript is the application development language. [Telegram Serverless](https://core.telegram.org/bots/serverless/) deploys plain `.js` modules inside `tgcloud/`: flat `handlers/` by update type, flat Mini App `endpoints/`, nested `lib/`, and `schema.js`; `tgcloud.jsonc` is project config. The Phase 1 build emits this layout; a local import/syntax scan passes, while actual V8 and SDK behavior remain untested. Mini App endpoints authenticate Mini App callers and are not assumed to receive arbitrary external callbacks. The runtime is V8, not Node.js; Node.js is used only for local build/tests. No Mini App endpoint exists.
 
 Telegram's published guide documents Bot API access, SQLite-backed database, outbound HTTP, and file helpers. Its page does not establish EpiSetu's required storage quota, retention, encryption, FTS5/vector extensions, background scheduling, execution budget, webhook callback support, or suitability for sensitive records. These remain PENDING EVALUATION. Do not treat Telegram chat history as a clinical database or assume bot chats are end-to-end encrypted. A separate encrypted clinical vault and durable scheduler may be required. See [deployment](../operations/DEPLOYMENT.md) and [privacy](../security/PRIVACY_AND_THREAT_MODEL.md).
 

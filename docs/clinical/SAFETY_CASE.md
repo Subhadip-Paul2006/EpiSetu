@@ -1,6 +1,6 @@
 # Safety case
 
-**Claim:** this documentation describes safeguards and gaps; it does not establish clinical safety. Do not use the prototype for care decisions. The deterministic checker is narrow and unvalidated.
+**Claim:** this documentation describes safeguards and gaps; it does not establish clinical safety. Do not use the prototype for care decisions. The Python deterministic checker is narrow and unvalidated. Phase 1 TypeScript handlers do not classify free text, call a model, persist clinical content, or provide treatment guidance. They return a provisional non-diagnostic notice for non-command text and uploads; no clinician-reviewed emergency detection or translation exists.
 
 | Hazard | Existing evidence / mitigation | Verification gap / residual risk |
 |---|---|---|
@@ -12,6 +12,6 @@
 | Ambiguous prescription becomes schedule | No prescription workflow exists | Protected OCR, source verification, clinician clarification and explicit confirmation required |
 | Reminder mistaken for dose or silently shifted | No reminder engine exists | Deterministic schedule, acknowledgement, DST and outage tests required |
 | Remote provider receives identifiers | No privacy gateway exists | Fail-closed redaction and provider review required before egress |
-| Telegram response routed to wrong person | No bot or identity store exists | Per-patient authorization and wrong-recipient tests required |
+| Telegram response routed to wrong person | Phase 1 checks private chat and callback sender; synthetic cross-user test passes | Cloud callback/authentication and broader patient authorization unverified |
 
 No severity/likelihood scores: hazard analysis and clinical evidence are absent. A qualified clinical safety owner and bilingual review are required but not identified. Emergency wording needs clinician-approved sources and English/Hindi/Bengali parity review. Urgent response must not depend on remote model/GPU availability. Suicidal-ideation handling is not designed. See [boundaries](CLINICAL_AND_REGULATORY_BOUNDARIES.md) and [tests](../evaluation/TEST_MATRIX.md).

@@ -1,6 +1,6 @@
 # Deployment options
 
-**Current status: Not implemented.** No Telegram project, app server, remote service, container, cloud configuration, clinic package, or release pipeline exists.
+**Current status: local synthetic-only Telegram-shaped modules built; no cloud deployment.** No authenticated Telegram project, app server, remote service, container, cloud configuration, clinic package, or release pipeline exists. `tgcloud/` output is generated locally and ignored by Git; it has not been pushed or migrated.
 
 | Option | Possible research use | Constraints |
 |---|---|---|

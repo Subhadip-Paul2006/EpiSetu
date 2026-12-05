@@ -14,7 +14,7 @@
 | Compute/hardware | Not measured |
 | Subgroup results | Not run |
 | Safety incidents/human review | Not documented |
-| Limitations | No UI, model, full workflow, test suite, clinical validation, or deployment |
+| Limitations | Phase 1 local onboarding tests only; no model, clinical workflow, clinical validation, Telegram cloud test, or deployment |
 | Conflicts/change history | Not documented |
 
 Before future evaluation, record intended use, cohort, seeds, exact artifacts, methods, failures, and reviewer. See [evaluation strategy](EVALUATION_STRATEGY.md).
