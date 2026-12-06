@@ -78,9 +78,16 @@ export function createPrescriptionService(options: PrescriptionOptions) {
       const patient = scope.access.patientId;
       const history = await store.read(patient, id);
       const current = history.at(-1);
-      const save = async (next: Candidate, content: readonly string[] = []) =>
-        await gate(op, patient, content) &&
-        await store.compareAndSet(patient, id, history.length, [...history, next]) ? next : null;
+      const save = async (next: Candidate, content: readonly string[] = []) => {
+        const fresh = await gate(op, patient, content);
+        if (!fresh || (next.status === "sealed" && !fresh.access.permissions.includes("medication:draft"))) return null;
+        return await store.compareAndSet(patient, id, history.length, [...history, next]) ? next : null;
+      };
+      const inspectStored = (candidate: Candidate) => {
+        const lines = candidate.evidence.regions.map(row => row.text);
+        const instruction = Object.values(candidate.handoff ?? {}).filter(value => typeof value === "string");
+        return [...lines, ...lines.slice(1).flatMap((line, i) => [lines[i] + line, lines[i] + " " + line]), ...instruction];
+      };
 
       if (command.kind === "process") {
         if (current) return null;
@@ -121,7 +128,7 @@ export function createPrescriptionService(options: PrescriptionOptions) {
         return save(candidate, inspection);
       }
 
-      if (!current || !await gate(op, patient, current.evidence.regions.map(row => row.text))) return null;
+      if (!current || !await gate(op, patient, inspectStored(current))) return null;
       if (command.kind === "view") return current;
       if (command.version !== current.version) return null;
       if (command.kind === "retry") return current; // Explicit replay by accepted revision.
@@ -136,10 +143,12 @@ export function createPrescriptionService(options: PrescriptionOptions) {
             (current.status !== "awaiting_review" && !disputed.length)) return null;
         const patientDisputes = [...new Set([...current.patientDisputes ?? [], ...disputed])];
         return save({ ...current, version: current.version + 1, reviewedBy: scope.access.actorId,
-          patientDisputes, status: ambiguous || patientDisputes.length ? "clarification_required" : "reviewed" });
+          patientDisputes, status: ambiguous || patientDisputes.length ? "clarification_required" : "reviewed" },
+        inspectStored(current));
       }
 
       if (current.status === "awaiting_review") return null;
+      if (!(await gate(op, patient))?.access.permissions.includes("medication:draft")) return null;
       let sealed = current;
       if (current.status !== "sealed") {
         let instruction = transcribe(current);
@@ -163,7 +172,7 @@ export function createPrescriptionService(options: PrescriptionOptions) {
           sourceReference: "rx-" + id + "-v" + current.version, ambiguous: false };
         const saved = await save({ ...current, handoff, version: current.version + 1, status: "sealed",
           ...(ambiguous ? { clarification: { provenance: "synthetic-clinician", reviewedVersion: current.version } } : {}) },
-          content.filter((value): value is string => typeof value === "string"));
+          [...inspectStored(current), ...content.filter((value): value is string => typeof value === "string")]);
         if (!saved) return null;
         sealed = saved;
       }

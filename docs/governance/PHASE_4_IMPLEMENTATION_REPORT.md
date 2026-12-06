@@ -1,5 +1,11 @@
 # Phase 4 local implementation
 
+## Phase 4.5 closeout
+
+**PASS WITH CONDITIONS.** The audit traced bounded BMP intake, source evidence, clarification, Phase 3 draft handoff, and separate instruction and occurrence attestations. It added coverage for malformed BMP offsets, pixel clearing, wrong-patient or wrong-candidate clarification, access denial, mid-flight consent withdrawal, and audit failure. Draft permission is now checked before sealing and at the sealing write. Stored OCR and clarified text are reinspected on access. Queue writes require a current occurrence attestation. `NO_SPECIFIED_RELATIONSHIP` records the absence of a food instruction.
+
+The [labelled fixture evaluation](../evaluation/PHASE_4_5_OCR_EVALUATION.md) passed four cases with 19 field-to-region mappings and one clarification-required case. Real OCR, extraction and verifier inference remain pending. Pattern-based inspection remains limited and cross-store consistency requires production vault design.
+
 **PASS WITH CONDITIONS.** The milestone regression suite passed 41 tests, including all 35 baseline tests. The service is independently callable and uses fixture-backed OCR, extraction and verification. It accepts canonical uncompressed 24-bit BMP files only, with a 2 MiB and 1024 × 1024 limit, then strips headers and padding before local processing. PDF, PNG and JPEG processing are deferred. The owned pixel buffer is cleared after OCR success or failure. The upload caller remains responsible for its own buffer.
 
 OCR evidence retains region IDs, bounding boxes, language, confidence and provider versions. Exact substrings support extracted fields. The fixture verifier checks labels and conflicting regions independently. Missing, uncertain and disputed fields remain visible. Consent, adult authorization and safe audit checks precede adapters and writes. A privacy finding blocks processing while preserving the original wording of accepted text. External egress remains denied.

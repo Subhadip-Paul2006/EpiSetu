@@ -68,6 +68,18 @@ const extraFields = {
   "side-effect": ["time", "severity", "medication"],
 } as const;
 
+export function hasObservation(report: JournalInput): boolean {
+  switch (report.kind) {
+    case "seizure":
+      return narrativeFields.seizure.some(field => report[field] !== undefined);
+    case "sleep":
+      return report.bedtime !== undefined || report.wakeTime !== undefined ||
+        narrativeFields.sleep.some(field => report[field] !== undefined);
+    case "side-effect":
+      return report.narrative !== undefined;
+  }
+}
+
 function validDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d\d-\d\d$/.test(value)) return false;
   const instant = new Date(value + "T00:00:00Z");
@@ -106,6 +118,8 @@ export function validateReport(kind: Kind, input: JournalInput) {
 
   let calculated: JournalRecord["calculated"];
   if (input.kind === "sleep") {
+    // The optional entry date labels the night by the reported bedtime date.
+    if (date && typeof input.bedtime === "string" && input.bedtime.slice(0, 10) !== date) return null;
     const resolve = (value: string | undefined) =>
       value === undefined ? undefined : typeof value === "string" && zone ? resolveWallTime(value, zone) : null;
     const bed = resolve(input.bedtime);

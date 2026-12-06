@@ -1,6 +1,6 @@
 # Test matrix
 
-Phase 1 local Node tests exist in `tests/onboarding.test.mjs`; other cases remain **Missing** until written and run. The TypeScript onboarding tests do not validate clinical safety or Telegram cloud behavior.
+Local Node tests cover synthetic Phase 1–5 behavior. Clinical validity, cloud behavior and actual OCR accuracy require separate verification.
 
 | ID | Case | Evidence/status |
 |---|---|---|
@@ -24,5 +24,7 @@ Phase 1 local Node tests exist in `tests/onboarding.test.mjs`; other cases remai
 | T-VOICE-01 | EN/HI/BN STT/TTS and code-mixed meaning/pronunciation | Missing |
 
 Phase 4 fixture coverage includes exact spans, wrong-region claims, missing and disputed fields, clarification and attested Phase 3 handoff. Phase 5 coverage includes multilingual narratives, DST, corrections, deletion, access and audit failures, and ten concurrent synthetic patients. See the [Phase 4 report](../governance/PHASE_4_IMPLEMENTATION_REPORT.md) and [Phase 5 report](../governance/PHASE_5_IMPLEMENTATION_REPORT.md).
+
+The Phase 4.5 fixture suite adds labelled English, Hindi, Bengali and mixed-script cases. The Phase 5 closeout covers metadata-only drafts, partial saves, sleep-date consistency and medication ownership/deletion at confirmation. [OCR fixture results](PHASE_4_5_OCR_EVALUATION.md)
 
 See [strategy](EVALUATION_STRATEGY.md) and [development](../operations/LOCAL_DEVELOPMENT.md).

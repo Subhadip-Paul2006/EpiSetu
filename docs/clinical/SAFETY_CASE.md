@@ -11,7 +11,7 @@ Phase 2 adds a local operation allowlist with denial of diagnosis, medication ad
 | Unsafe medicine/taper guidance | No feature in current code | No interaction policy or red-team tests |
 | Unsupported retrieved claim | FTS5 only | No citation/abstention subsystem |
 | Unreviewed export | Draft serializer | No approval persistence or profile validator |
-| Ambiguous prescription becomes schedule | No prescription workflow exists | Protected OCR, source verification, clinician clarification and explicit confirmation required |
+| Ambiguous prescription becomes schedule | Synthetic prescription candidates require source verification and version-bound clarification. Phase 3 separates instruction and occurrence attestation | Real OCR and live attestation remain pending |
 | Reminder mistaken for dose or silently shifted | No reminder engine exists | Deterministic schedule, acknowledgement, DST and outage tests required |
 | Remote provider receives identifiers | No privacy gateway exists | Fail-closed redaction and provider review required before egress |
 | Telegram response routed to wrong person | Phase 1 checks private chat and callback sender; synthetic cross-user test passes | Cloud callback/authentication and broader patient authorization unverified |

@@ -84,6 +84,11 @@ export function createMedicationService(
         if (reservedDraft && !matchesHandoff(fresh)) return rejected;
         if (command.kind === "confirm" && (fresh?.verifiedInstruction?.recordId !== recordId ||
             fresh.verifiedInstruction.version !== command.version)) return rejected;
+        if (command.kind === "queue") {
+          const occurrence = fresh?.verifiedOccurrence;
+          if (occurrence?.recordId !== recordId || occurrence.version !== command.version ||
+              occurrence.local !== command.local || occurrence.zone !== command.zone) return rejected;
+        }
         if (!fresh || fresh.access.patientId !== patient ||
             (await evaluateLocal({ operation }, async () => fresh.access, audit, clock)).decision.outcome !== "ALLOW") return rejected;
         return await store.compareAndSet(patient, state.revision, { ...next, revision: state.revision + 1 })

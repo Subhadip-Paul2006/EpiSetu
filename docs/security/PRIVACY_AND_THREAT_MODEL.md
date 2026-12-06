@@ -2,11 +2,11 @@
 
 Phase 2 adds a local synthetic privacy and authorization boundary with external egress disabled. See the [Phase 2 report](../governance/PHASE_2_IMPLEMENTATION_REPORT.md) for supported detectors, storage requirements and remaining gaps.
 
-**Status: Phase 1 local synthetic-only consent/state controls; no deployed system or verified cloud storage controls.** The TypeScript code stores no message body, upload or clinical record. It records a Telegram numeric user ID, state version, language, stage, last callback ID, consent status/version/UTC timestamp, and optional synthetic nickname, role, adult/minor category and chosen time zone. Before affirmative consent, only identifier and flow metadata plus empty profile fields are stored. `/withdraw` removes profile preferences while retaining minimal withdrawal status; confirmed `/delete` removes the application row. Telegram chat history and platform logs remain outside this application's deletion control. Automatic pre-consent expiry, encryption, cloud retention and backup deletion are not implemented or verified; this blocks real-user release.
+**Status: Phase 1 local synthetic-only consent/state controls; no deployed system or verified cloud storage controls.** The Telegram onboarding handlers store no message body, upload or clinical record. Separate local synthetic services hold prescription evidence and journal revisions in memory. It records a Telegram numeric user ID, state version, language, stage, last callback ID, consent status/version/UTC timestamp, and optional synthetic nickname, role, adult/minor category and chosen time zone. Before affirmative consent, only identifier and flow metadata plus empty profile fields are stored. `/withdraw` removes profile preferences while retaining minimal withdrawal status; confirmed `/delete` removes the application row. Telegram chat history and platform logs remain outside this application's deletion control. Automatic pre-consent expiry, encryption, cloud retention and backup deletion are not implemented or verified; this blocks real-user release.
 
 | Data | Examples | Current boundary |
 |---|---|---|
-| Sensitive report | Narrative, timestamp, language, observer | Python reference only; TypeScript Phase 1 does not accept/store clinical reports |
+| Sensitive report | Narrative, timestamp, language, observer | Synthetic in-memory journal services and preserved Python reference; Telegram onboarding remains separate |
 | Onboarding state | Telegram ID, consent and non-clinical preferences | In-memory local tests; Telegram SDK adapter unverified in cloud |
 | Draft output | Extracted structure or summary | Persistent workflow absent |
 | Evidence | Clinical passages/citations | No corpus included |

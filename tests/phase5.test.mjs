@@ -169,3 +169,53 @@ test("withdrawal, privacy and audit failures deny mutation and deletion erases p
   assert.equal(await start(run, "event", report), null);
 });
 
+test("metadata-only entries stay unconfirmed and a meaningful partial save can be confirmed", async () => {
+  const { run } = setup();
+  const reports = [
+    { kind: "seizure", date: "2026-12-05", time: "23:59" },
+    { kind: "sleep", date: "2026-12-05", zone: "UTC" },
+    { kind: "side-effect", severity: "NOT_SURE" },
+  ];
+  for (const [i, report] of reports.entries()) {
+    const id = "metadata-" + i;
+    assert.equal((await start(run, id, report)).record.status, "draft");
+    const saved = await run(report.kind, id, { kind: "save", version: 1, report });
+    assert.equal(saved.record.version, 2);
+    assert.equal(await run(report.kind, id, { kind: "save", version: 1, report }), null);
+    await command(run, report.kind, id, "review", 2);
+    assert.equal(await command(run, report.kind, id, "confirm", 3), null);
+  }
+  await start(run, "notes", { kind: "sleep" });
+  const report = { kind: "sleep", notes: "  ঘুম ভেঙেছিল।  " };
+  assert.deepEqual((await run("sleep", "notes", { kind: "save", version: 1, report })).record.reported, report);
+  await command(run, "sleep", "notes", "review", 2);
+  const confirmed = (await command(run, "sleep", "notes", "confirm", 3)).record;
+  assert.equal(confirmed.status, "confirmed");
+  assert.equal(confirmed.calculated, undefined);
+});
+
+test("sleep rejects incompatible dates and a timestamp without a zone", async () => {
+  const { run } = setup();
+  const bedtime = "2026-12-05T23:00";
+  assert.equal(await start(run, "no-zone", { kind: "sleep", bedtime }), null);
+  assert.equal(await start(run, "wrong-date", { kind: "sleep", bedtime, zone: "UTC", date: "2026-12-06" }), null);
+  assert.equal((await start(run, "no-extra-date", { kind: "sleep", bedtime, zone: "UTC" })).record.reported.date, undefined);
+});
+
+test("side-effect confirmation rejects cross-patient medication data and deleted targets", async () => {
+  const { options, run } = setup();
+  const medication = { id: "fixture-med", version: 1 };
+  const report = { kind: "side-effect", narrative: "Fictional note", medication };
+  const record = { ...medication, patientId: "patient-b", status: "CONFIRMED",
+    confirmation: { clinicianInstructionVerified: true } };
+  const write = (expected, records) => options.medicationStore.compareAndSet("patient-a", expected,
+    { revision: expected + 1, records, jobs: [] });
+  assert.equal(await write(0, [record]), true);
+  assert.equal(await start(run, "wrong-owner", report), null);
+  assert.equal(await write(1, [{ ...record, patientId: "patient-a" }]), true);
+  assert.ok(await start(run, "effect", report));
+  await command(run, "side-effect", "effect", "review", 1);
+  assert.equal(await write(2, []), true);
+  assert.equal(await command(run, "side-effect", "effect", "confirm", 2), null);
+});
+

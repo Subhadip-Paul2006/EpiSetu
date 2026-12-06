@@ -1,6 +1,6 @@
-# Phase 4 and 5 checkpoint
+# Phase 4.5 and 5 closeout checkpoint
 
-Baseline on 2026-12-06 was clean `main` at `c0e73158e6fbd6f446269482326de8ac526c5ee2`. Node 22.23.2 and npm 10.9.8 ran 35 baseline tests successfully. Phase 4 reached 41 passing tests at its milestone. Phase 5 added eight tests.
+The checkout started clean on `main` at `eb3f2f54c891b7d08564fb471911cfcd6bf2ed18`. The live `origin/main` returned the same hash and the previous Phase 4/5 work was already committed. All 49 baseline tests passed before edits. The closeout leaves HEAD at that hash with new review changes unstaged.
 
-Phase 4 is PASS WITH CONDITIONS and Phase 5 is local PASS. See the [prescription report](PHASE_4_IMPLEMENTATION_REPORT.md) and [journal report](PHASE_5_IMPLEMENTATION_REPORT.md). The working tree contains unstaged source, tests and documentation for review. Next milestone is a labelled synthetic OCR evaluation on an approved local or private adapter, alongside protected vault and clinician attestation design. Telegram validation remains waitlisted.
+Phase 4 remains PASS WITH CONDITIONS. Phase 4.5 completed the labelled [fixture evaluation](../evaluation/PHASE_4_5_OCR_EVALUATION.md). Actual OCR awaits an approved runtime, verified artifact and labelled glyph images. Phase 5 is PASS for the synthetic local scope. See the [prescription report](PHASE_4_IMPLEMENTATION_REPORT.md) and [journal report](PHASE_5_IMPLEMENTATION_REPORT.md). Telegram cloud validation remains waitlisted.
 

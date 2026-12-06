@@ -2,7 +2,7 @@ import type { PatientStore } from "../medication/domain.js";
 import type { AuditEvent } from "../security/local-boundary.js";
 import { createSyntheticGate, syntheticId, type SyntheticScope } from "../security/protected-synthetic.js";
 import type { ErasableRevisionStore } from "../security/synthetic-revisions.js";
-import { recordTexts, validateReport, type JournalInput, type JournalRecord, type Kind } from "./domain.js";
+import { hasObservation, recordTexts, validateReport, type JournalInput, type JournalRecord, type Kind } from "./domain.js";
 
 export type JournalCommand = { kind: "start"; report: JournalInput; caregiverRelay?: boolean } |
   { kind: "save" | "correct"; version: number; report: JournalInput } |
@@ -29,7 +29,7 @@ export function createJournalService(options: JournalOptions) {
     if (report.kind !== "sleep" && report.medication) {
       const reference = report.medication;
       const { records } = await medicationStore.read(patient);
-      return records.some(record => record.id === reference.id && record.version === reference.version &&
+      return records.some(record => record.patientId === patient && record.id === reference.id && record.version === reference.version &&
         record.status === "CONFIRMED" && record.confirmation?.clinicianInstructionVerified === true);
     }
     return true;
@@ -84,7 +84,7 @@ export function createJournalService(options: JournalOptions) {
         const status = command.kind === "review" ? "reviewed" : command.kind === "confirm" ? "confirmed"
           : command.kind === "cancel" ? "cancelled" : null;
         if (!status) return null;
-        if (status === "confirmed" && (Object.keys(current.reported).length === 1 ||
+        if (status === "confirmed" && (!hasObservation(current.reported) ||
             !await gate(op, patient, recordTexts(current)) ||
             !await validReferences(patient, current.reported))) return null;
         next = { ...current, status, recordedAt, version: history.length + 1 };

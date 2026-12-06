@@ -1,0 +1,155 @@
+{
+  "version": "synthetic-layout-v1",
+  "samples": [
+    {
+      "id": "english",
+      "language": "en",
+      "layout": "single-column",
+      "regions": [
+        [
+          "name",
+          "Zorvexil"
+        ],
+        [
+          "strength",
+          "0.25 mock units"
+        ],
+        [
+          "dose",
+          "fixture tab."
+        ],
+        [
+          "frequency",
+          "fixture q.d."
+        ],
+        [
+          "timing",
+          "fixture AM"
+        ]
+      ],
+      "expected": {
+        "name": 0,
+        "strength": 1,
+        "dose": 2,
+        "frequency": 3,
+        "timing": 4
+      },
+      "review": "reviewed"
+    },
+    {
+      "id": "hindi",
+      "language": "hi",
+      "layout": "single-column",
+      "regions": [
+        [
+          "name",
+          "नमुलेक्स"
+        ],
+        [
+          "strength",
+          "०.५ नकली इकाई"
+        ],
+        [
+          "dose",
+          "परीक्षण मात्रा"
+        ],
+        [
+          "frequency",
+          "नमूना आवृत्ति"
+        ],
+        [
+          "timing",
+          "परीक्षण समय"
+        ]
+      ],
+      "expected": {
+        "name": 0,
+        "strength": 1,
+        "dose": 2,
+        "frequency": 3,
+        "timing": 4
+      },
+      "review": "reviewed"
+    },
+    {
+      "id": "bengali",
+      "language": "bn",
+      "layout": "two-column",
+      "regions": [
+        [
+          "name",
+          "নমুলেক্স"
+        ],
+        [
+          "strength",
+          "০.৫ নকল একক"
+        ],
+        [
+          "dose",
+          "পরীক্ষার মাত্রা"
+        ],
+        [
+          "frequency",
+          "নমুনা বার"
+        ],
+        [
+          "timing",
+          "পরীক্ষার সময়"
+        ]
+      ],
+      "expected": {
+        "name": 0,
+        "strength": 1,
+        "dose": 2,
+        "frequency": 3,
+        "timing": 4
+      },
+      "review": "reviewed"
+    },
+    {
+      "id": "mixed-partial",
+      "language": "mixed",
+      "layout": "two-column",
+      "status": "partial",
+      "regions": [
+        [
+          "name",
+          "নমুনা Zorvexil"
+        ],
+        [
+          "strength",
+          "0.? नकली",
+          0.44
+        ],
+        [
+          "strength",
+          "0.7 mock units"
+        ],
+        [
+          "dose",
+          "নমুনা tab."
+        ],
+        [
+          "frequency",
+          "fixture नमूना"
+        ]
+      ],
+      "expected": {
+        "name": 0,
+        "strength": 1,
+        "dose": 3,
+        "frequency": 4
+      },
+      "missing": [
+        "timing"
+      ],
+      "uncertain": [
+        "strength"
+      ],
+      "disagreements": [
+        "strength"
+      ],
+      "review": "clarification_required"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { SyntheticRevisionStore } from "../tgcloud/lib/security/synthetic-revisi
 import { SyntheticPatientStore } from "../tgcloud/lib/medication/domain.js";
 import { createMedicationService } from "../tgcloud/lib/medication/service.js";
 import { evaluateEgress } from "../tgcloud/lib/security/provider-egress.js";
+import { evaluateFixtures } from "../scripts/evaluate-ocr-fixtures.mjs";
 
 function image() {
   const bytes = new Uint8Array(58);
@@ -46,6 +47,12 @@ test("BMP intake checks format, size, shape and trailing material and strips met
   }
   const pdf = { ...upload, mime: "application/pdf" };
   assert.equal(inspectImage("doc", pdf), null);
+  for (const [offset, value] of [[2, 59], [10, 55], [14, 12], [18, 0], [22, 0xffffffff], [30, 1], [34, 3]]) {
+    const malformed = image();
+    new DataView(malformed.bytes.buffer).setUint32(offset, value, true);
+    assert.equal(inspectImage("doc", malformed), null);
+  }
+  assert.equal(inspectImage("doc", { ...upload, bytes: new Uint8Array([...upload.bytes, 0]) }), null);
   const view = new DataView(upload.bytes.buffer);
   view.setInt32(18, 4096, true);
   assert.equal(inspectImage("doc", upload), null);
@@ -74,6 +81,7 @@ test("synthetic provenance, concurrent duplicate processing, review and Phase 3 
   assert.equal(state.records.length, 1);
   assert.equal(state.records[0].status, "DRAFT");
   assert.equal(state.records[0].entry.sourceReference, "rx-doc-v2");
+  assert.equal(state.records[0].entry.food, "NO_SPECIFIED_RELATIONSHIP");
   assert.deepEqual(state.jobs, []);
   assert.equal((await medication("rx-doc", { kind: "review", version: 1 })).ok, true);
   assert.equal((await medication("rx-doc", { kind: "confirm", version: 1 })).ok, false);
@@ -81,6 +89,18 @@ test("synthetic provenance, concurrent duplicate processing, review and Phase 3 
   assert.equal((await medication("rx-doc", { kind: "confirm", version: 1 })).ok, false);
   scope.verifiedInstruction.version = 1;
   assert.equal((await medication("rx-doc", { kind: "confirm", version: 1 })).record.status, "CONFIRMED");
+  scope.access.permissions.push("reminder:synthetic");
+  const occurrence = { version: 1, local: "2099-01-01T08:00", zone: "UTC" };
+  assert.equal((await medication("rx-doc", { kind: "queue", ...occurrence,
+    retry: { maxFollowUps: 0, intervalMinutes: 15, quietHours: [0, 0] } })).ok, false);
+  scope.verifiedOccurrence = { ...occurrence, recordId: "rx-doc" };
+  let resolutions = 0;
+  const revokedOccurrence = createMedicationService(options.medicationStore, async () => {
+    resolutions++;
+    return resolutions === 1 ? scope : { ...scope, verifiedOccurrence: undefined };
+  }, options.audit);
+  assert.equal((await revokedOccurrence("rx-doc", { kind: "queue", ...occurrence,
+    retry: { maxFollowUps: 0, intervalMinutes: 15, quietHours: [0, 0] } })).ok, false);
   assert.deepEqual((await options.medicationStore.read("p1")).jobs, []);
 });
 
@@ -101,8 +121,54 @@ test("conflict, ambiguity, missing data and patient dispute require versioned cl
       frequency: "fixture frequency", food: "NO_SPECIFIED_RELATIONSHIP" } };
   assert.equal(await run("doc", { kind: "handoff", version: 2 }), null);
   trusted.version = 2;
+  trusted.patientId = "other";
+  assert.equal(await run("doc", { kind: "handoff", version: 2 }), null);
+  trusted.patientId = "p1";
+  trusted.candidateId = "other";
+  assert.equal(await run("doc", { kind: "handoff", version: 2 }), null);
+  trusted.candidateId = "doc";
   assert.equal((await run("doc", { kind: "handoff", version: 2 })).handoff.source, "CLINICIAN_CORRECTION");
   assert.equal((await options.medicationStore.read("p1")).records[0].status, "DRAFT");
+});
+
+test("labelled prescription fixtures align across four script strata", async () => {
+  assert.deepEqual(await evaluateFixtures(), {
+    dataset: "synthetic-layout-v1", samples: 4, supportedFields: 19, clarificationRequired: 1,
+  });
+});
+
+test("processing rechecks consent after OCR, clears success pixels and fails closed on audit failure", async () => {
+  const { options, upload, scope } = setup();
+  let pixels;
+  const run = createPrescriptionService({ ...options, ocr: { ...options.ocr, async extract(input) {
+    pixels = input.pixels;
+    const result = await options.ocr.extract(input);
+    scope.access.consent = "withdrawn";
+    return result;
+  } }, extraction: { ...fixtureExtraction, extract: () => assert.fail("withdrawal must stop extraction") } });
+  assert.equal(await process(run, upload), null);
+  assert.ok(pixels.every(value => value === 0));
+  assert.deepEqual(await options.store.read("p1", "doc"), []);
+  scope.access.consent = "accepted";
+  const auditFailure = createPrescriptionService({ ...options, audit() { throw Error("fixture audit failed"); } });
+  assert.equal(await process(auditFailure, upload), null);
+  assert.deepEqual(await options.store.read("p1", "doc"), []);
+});
+
+test("prescription review and sealing require owner permissions", async () => {
+  const { options, upload, scope, run } = setup();
+  await process(run, upload);
+  const other = createPrescriptionService({ ...options, resolve: async () => ({
+    ...scope, access: { ...scope.access, patientId: "p2", actorId: "p2" },
+  }) });
+  assert.equal(await other("doc", { kind: "view" }), null);
+  assert.equal(await other("doc", { kind: "review", version: 1 }), null);
+  scope.access.permissions = ["prescription:process"];
+  assert.equal(await run("doc", { kind: "review", version: 1 }), null);
+  scope.access.permissions.push("prescription:review");
+  assert.equal((await run("doc", { kind: "review", version: 1 })).status, "reviewed");
+  assert.equal(await run("doc", { kind: "handoff", version: 2 }), null);
+  assert.equal((await options.store.read("p1", "doc")).at(-1).status, "reviewed");
 });
 
 test("schema errors, wrong regions and unsupported claims cannot clear verification", async () => {
