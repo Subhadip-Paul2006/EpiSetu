@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Medication and reminder attestation",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/medication.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Subhadip-Paul2006/EpiSetu.git",
+      "revision": "e2b66302cf4c3bef3da912c3a4761a0955cbccfa"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "draft",
+      "label": "Versioned draft",
+      "sublabel": "Manual or sealed handoff",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/lib/medication/service.ts",
+          "line": 97,
+          "end_line": 108
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Patient review",
+      "sublabel": "Pending review",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/lib/medication/service.ts",
+          "line": 112,
+          "end_line": 119
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "label": "Instruction attestation",
+      "sublabel": "Confirm exact revision",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/lib/medication/service.ts",
+          "line": 113,
+          "end_line": 120
+        }
+      ]
+    },
+    {
+      "id": "occurrence",
+      "label": "Occurrence attestation",
+      "sublabel": "Specific wall time + zone",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/lib/medication/service.ts",
+          "line": 123,
+          "end_line": 136
+        }
+      ]
+    },
+    {
+      "id": "job",
+      "label": "Simulated job",
+      "sublabel": "CAS, retry and acknowledgement",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/lib/medication/service.ts",
+          "line": 132,
+          "end_line": 155
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Local trust boundary",
+      "wraps": [
+        "confirm",
+        "occurrence"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "draft-review",
+      "from": "draft",
+      "to": "review",
+      "label": "review"
+    },
+    {
+      "id": "review-confirm",
+      "from": "review",
+      "to": "confirm",
+      "label": "trusted proof"
+    },
+    {
+      "id": "confirm-occurrence",
+      "from": "confirm",
+      "to": "occurrence",
+      "label": "distinct proof"
+    },
+    {
+      "id": "occurrence-job",
+      "from": "occurrence",
+      "to": "job",
+      "label": "queue"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Local behavior",
+      "items": [
+        "Reject stale revisions and DST gaps/folds. Delivery, retries and acknowledgement are distinct. Revision changes invalidate pending jobs."
+      ]
+    }
+  ]
+}

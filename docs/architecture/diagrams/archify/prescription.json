@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Synthetic prescription intake and handoff",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/prescription.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Subhadip-Paul2006/EpiSetu.git",
+      "revision": "e2b66302cf4c3bef3da912c3a4761a0955cbccfa"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "input",
+      "label": "inspectImage",
+      "sublabel": "Canonical bounded BMP",
+      "type": "external",
+      "sources": [
+        {
+          "path": "src/lib/prescription/intake.ts",
+          "line": 14,
+          "end_line": 37
+        }
+      ]
+    },
+    {
+      "id": "ocr",
+      "label": "Fixture OCR",
+      "sublabel": "Regions and confidence",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/lib/prescription/service.ts",
+          "line": 95,
+          "end_line": 109
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "label": "Extract and verify",
+      "sublabel": "Exact spans, missing, disputed",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/lib/prescription/service.ts",
+          "line": 108,
+          "end_line": 129
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Patient review",
+      "sublabel": "Clarify uncertain revisions",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/lib/prescription/service.ts",
+          "line": 133,
+          "end_line": 166
+        }
+      ]
+    },
+    {
+      "id": "seal",
+      "label": "Sealed candidate",
+      "sublabel": "Trusted scoped draft request",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/lib/prescription/service.ts",
+          "line": 168,
+          "end_line": 192
+        }
+      ]
+    },
+    {
+      "id": "draft",
+      "label": "Phase 3 draft",
+      "sublabel": "Separate attestation required",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/lib/medication/service.ts",
+          "line": 71,
+          "end_line": 108
+        }
+      ],
+      "href": "medication.html"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Local trust boundary",
+      "wraps": [
+        "ocr",
+        "verify",
+        "review",
+        "seal"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "input-ocr",
+      "from": "input",
+      "to": "ocr",
+      "label": "pixels"
+    },
+    {
+      "id": "ocr-verify",
+      "from": "ocr",
+      "to": "verify",
+      "label": "inspected text"
+    },
+    {
+      "id": "verify-review",
+      "from": "verify",
+      "to": "review",
+      "label": "evidence"
+    },
+    {
+      "id": "review-seal",
+      "from": "review",
+      "to": "seal",
+      "label": "approved path"
+    },
+    {
+      "id": "seal-draft",
+      "from": "seal",
+      "to": "draft",
+      "label": "idempotent"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Local behavior",
+      "items": [
+        "Failure or revocation stops the stage. Owned pixels are cleared. Unresolved clarification stays pending."
+      ]
+    }
+  ]
+}

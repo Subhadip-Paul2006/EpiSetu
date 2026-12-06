@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Hybrid evidence retrieval · proposed",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/retrieval.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "request",
+      "label": "Scoped query",
+      "sublabel": "Identity, consent and purpose",
+      "type": "external"
+    },
+    {
+      "id": "route",
+      "label": "Rewrite and route",
+      "sublabel": "Keep original query",
+      "type": "backend"
+    },
+    {
+      "id": "filter",
+      "label": "Pre-score ACL",
+      "sublabel": "Approved current revisions",
+      "type": "security"
+    },
+    {
+      "id": "search",
+      "label": "BM25 and dense",
+      "sublabel": "Complementary candidate lanes",
+      "type": "backend"
+    },
+    {
+      "id": "fusion",
+      "label": "RRF and expansion",
+      "sublabel": "Eligible parents or graph",
+      "type": "backend"
+    },
+    {
+      "id": "rank",
+      "label": "Rerank and MMR",
+      "sublabel": "Relevance then diversity",
+      "type": "backend"
+    },
+    {
+      "id": "spans",
+      "label": "Evidence bundle",
+      "sublabel": "Exact versioned source spans",
+      "type": "database"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Proposed trust boundary",
+      "wraps": [
+        "filter",
+        "search",
+        "fusion"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "request-route",
+      "from": "request",
+      "to": "route",
+      "label": "allowed query"
+    },
+    {
+      "id": "route-filter",
+      "from": "route",
+      "to": "filter",
+      "label": "retrieval plan"
+    },
+    {
+      "id": "filter-search",
+      "from": "filter",
+      "to": "search",
+      "label": "eligible set"
+    },
+    {
+      "id": "search-fusion",
+      "from": "search",
+      "to": "fusion",
+      "label": "ranked lists"
+    },
+    {
+      "id": "fusion-rank",
+      "from": "fusion",
+      "to": "rank",
+      "label": "shortlist"
+    },
+    {
+      "id": "rank-spans",
+      "from": "rank",
+      "to": "spans",
+      "label": "valid spans"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Proposed behavior",
+      "items": [
+        "Graph expansion and late interaction are optional. Recheck ACL and temporal validity before every expansion."
+      ]
+    }
+  ]
+}

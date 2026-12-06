@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Queue, retry and idempotency · proposed",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/queue.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "fsm",
+      "label": "FSM and outbox",
+      "sublabel": "Compare state revision",
+      "type": "backend"
+    },
+    {
+      "id": "queue",
+      "label": "Durable queue",
+      "sublabel": "Opaque idempotency key",
+      "type": "messagebus"
+    },
+    {
+      "id": "lease",
+      "label": "Worker lease",
+      "sublabel": "Refresh consent and version",
+      "type": "security"
+    },
+    {
+      "id": "circuit",
+      "label": "Circuit breaker",
+      "sublabel": "Closed / open / probe",
+      "type": "security"
+    },
+    {
+      "id": "effect",
+      "label": "Idempotent effect",
+      "sublabel": "Reconcile uncertain result",
+      "type": "backend"
+    },
+    {
+      "id": "end",
+      "label": "Terminal outcome",
+      "sublabel": "Done, stale or expired",
+      "type": "database"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Proposed trust boundary",
+      "wraps": [
+        "queue",
+        "lease",
+        "circuit"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "fsm-queue",
+      "from": "fsm",
+      "to": "queue",
+      "label": "outbox"
+    },
+    {
+      "id": "queue-lease",
+      "from": "queue",
+      "to": "lease",
+      "label": "claim"
+    },
+    {
+      "id": "lease-circuit",
+      "from": "lease",
+      "to": "circuit",
+      "label": "authorized"
+    },
+    {
+      "id": "circuit-effect",
+      "from": "circuit",
+      "to": "effect",
+      "label": "closed"
+    },
+    {
+      "id": "effect-end",
+      "from": "effect",
+      "to": "end",
+      "label": "record"
+    },
+    {
+      "id": "circuit-end",
+      "from": "circuit",
+      "to": "end",
+      "label": "open / expire"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Proposed behavior",
+      "items": [
+        "Transient retries use bounded backoff and new leases. Duplicate requests return prior outcomes. Urgent handling stays synchronous."
+      ]
+    }
+  ]
+}

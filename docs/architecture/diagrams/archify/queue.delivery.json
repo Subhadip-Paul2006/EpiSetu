@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b7d40b33-d6e8-4947-b31e-b8cab6ac7940",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\queue.json",
+  "output": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\queue.html",
+  "specification": {
+    "sha256": "3b54201c498efdfd8f9cf3147b6188b769a1a7dcc281c17e953ae51d1cc08ba2",
+    "bytes": 2264
+  },
+  "artifact": {
+    "sha256": "6e85d7a87f84e124ff7eac08df10251897f71521b8bfd0633016f1716a5ae378",
+    "bytes": 937986
+  }
+}

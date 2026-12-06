@@ -16,3 +16,15 @@ Phase 0 documentation migration is recorded in the [migration report](../governa
 | 8 | Reliability, synthetic concurrency evaluation, clinical/security review, release decision | Earlier phase evidence; incident/backup plan | At least 10 simultaneous conversation load; separate heavy-job load, recovery, privacy and clinical protocol | Pilot/production remain blocked until governance and review; no automatic release |
 
 See [requirements](REQUIREMENTS.md), [test matrix](../evaluation/TEST_MATRIX.md), and [deployment](../operations/DEPLOYMENT.md).
+
+## Architecture delivery gates
+
+| Milestone | Dependencies | Required evidence |
+|---|---|---|
+| Phases 1–5 synthetic foundation | Local TypeScript toolchain | Existing phase suites and [current status inventory](../architecture/CURRENT_SYSTEM_ARCHITECTURE.md) |
+| 6a approved evidence baseline | Source review, version metadata, ACL and lexical index | Multilingual recall, span support, no cross-scope evidence and abstention on missing or expired sources |
+| 6b measured retrieval enhancements | 6a baseline and approved inference boundaries | Stage ablations for dense, RRF, rewriting, correction, reranking and diversity. Document quality, latency and cost. Speech has a separate review gate. |
+| Optional 6c advanced methods | Demonstrated unsolved need after 6b | Independent cost/quality wins before enabling ColBERT, RAPTOR, GraphRAG, Self-RAG or bounded ReAct |
+| 7 reviewed clinical integration | Trusted role and identity, scoped delegation and clinician identity | Revocation, version-bound review and interoperability validation for the chosen profile |
+| 8 reliability and release gates | Vault, hosted scheduler, approved environments and clinical/privacy review | Isolation, restore and deletion, replay and outage drills, synthetic concurrency and release approval |
+| Optional 8a agent specialization | Deterministic coordinator, independent verification and tool contracts | Measurable quality, latency or cost gain alongside bounded disagreement and worker-failure handling |

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0a50e639-15d5-4ba2-821f-578485732ec8",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\privacy.json",
+  "output": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\privacy.html",
+  "specification": {
+    "sha256": "88e8537fd23c3668118548b1a42156524c0167ea29fdb09fea8fd6726560b5fc",
+    "bytes": 2767
+  },
+  "artifact": {
+    "sha256": "4c645ce4ee76aaf534b08b113476ad07b3ce94507b570b1527ee65b96f1bf79e",
+    "bytes": 942375
+  }
+}

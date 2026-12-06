@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "71ee7832-6550-4f17-93ce-4c04f6376baf",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\prescription.json",
+  "output": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\prescription.html",
+  "specification": {
+    "sha256": "47aa5ca56a34f01daddc4a82293eb53e6b587fa1d4c41b629c99c16a296da62b",
+    "bytes": 3241
+  },
+  "artifact": {
+    "sha256": "ac066078a3b0820d12994a6788d256c6fade538497f5ae7f54598c073137ec78",
+    "bytes": 945910
+  }
+}

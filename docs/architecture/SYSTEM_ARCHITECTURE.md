@@ -1,5 +1,7 @@
 # System architecture
 
+The [architecture index](README.md) links the current and target architecture, component responsibilities, evidence contracts and interactive diagrams.
+
 ## Current implementation
 
 The TypeScript build emits local JavaScript to ignored `tgcloud/`. The Telegram handlers run consent-first onboarding with provisional English/Hindi/Bengali text. Separate callable domain services implement Phase 2 access/privacy policies, Phase 3 synthetic medication/reminders, Phase 4 fixture-backed prescription review and Phase 5 journals. Prescription candidates and each journal kind use separate in-memory revision stores. Telegram SQLite is scoped to onboarding. Vault, durable scheduler, real inference and cloud execution remain pending. The Python reference scaffold is preserved. [Phase 4 report](../governance/PHASE_4_IMPLEMENTATION_REPORT.md) · [Phase 5 report](../governance/PHASE_5_IMPLEMENTATION_REPORT.md)

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "27ff3189-6b66-471a-b37f-bafe36ec76e2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\medication.json",
+  "output": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\medication.html",
+  "specification": {
+    "sha256": "b20595d415ee0df0acc4d089a31457b6f06b25b4b9fc0d6ad2b86c02b4c9ba40",
+    "bytes": 2837
+  },
+  "artifact": {
+    "sha256": "2e3bd188f8e5313f5c73066aaaa8a8a4b05be9e52a303590f33757e02a5d087f",
+    "bytes": 941553
+  }
+}

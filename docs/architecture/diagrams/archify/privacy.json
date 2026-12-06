@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Local consent, identity and privacy",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/privacy.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Subhadip-Paul2006/EpiSetu.git",
+      "revision": "e2b66302cf4c3bef3da912c3a4761a0955cbccfa"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "scope",
+      "label": "Trusted resolver",
+      "sublabel": "Patient, role, consent, expiry",
+      "type": "external",
+      "sources": [
+        {
+          "path": "src/lib/security/access-control.ts",
+          "line": 6,
+          "end_line": 21
+        }
+      ]
+    },
+    {
+      "id": "bind",
+      "label": "createSyntheticGate",
+      "sublabel": "Adult and patient binding",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/lib/security/protected-synthetic.ts",
+          "line": 13,
+          "end_line": 24
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "label": "evaluateLocal",
+      "sublabel": "Operation, consent, PII, audit",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/lib/security/local-boundary.ts",
+          "line": 24,
+          "end_line": 64
+        }
+      ]
+    },
+    {
+      "id": "allow",
+      "label": "Scoped local command",
+      "sublabel": "Policy allows processing",
+      "type": "backend"
+    },
+    {
+      "id": "deny",
+      "label": "Deny / abstain",
+      "sublabel": "Access, PII or audit failure",
+      "type": "security"
+    },
+    {
+      "id": "egress",
+      "label": "evaluateEgress",
+      "sublabel": "External transfer denied",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/lib/security/provider-egress.ts",
+          "line": 15,
+          "end_line": 22
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Local trust boundary",
+      "wraps": [
+        "bind",
+        "audit"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "scope-bind",
+      "from": "scope",
+      "to": "bind",
+      "label": "scope"
+    },
+    {
+      "id": "bind-audit",
+      "from": "bind",
+      "to": "audit",
+      "label": "context"
+    },
+    {
+      "id": "audit-allow",
+      "from": "audit",
+      "to": "allow",
+      "label": "allow"
+    },
+    {
+      "id": "audit-deny",
+      "from": "audit",
+      "to": "deny",
+      "label": "failure",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Local behavior",
+      "items": [
+        "Egress is an independent hard denial. The audit event omits clinical content."
+      ]
+    }
+  ]
+}

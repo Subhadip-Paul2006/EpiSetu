@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ReAct and bounded agents · proposed",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/orchestration.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "fsm",
+      "label": "Deterministic FSM",
+      "sublabel": "Owns state and permissions",
+      "type": "security"
+    },
+    {
+      "id": "coord",
+      "label": "Orchestrator",
+      "sublabel": "Bounded tool and time budgets",
+      "type": "backend"
+    },
+    {
+      "id": "retrieve",
+      "label": "Retrieval specialist",
+      "sublabel": "Read-only eligible evidence",
+      "type": "backend"
+    },
+    {
+      "id": "verifier",
+      "label": "Evidence verifier",
+      "sublabel": "Independent claim checks",
+      "type": "security"
+    },
+    {
+      "id": "compose",
+      "label": "Response composer",
+      "sublabel": "Draft and localization",
+      "type": "backend"
+    },
+    {
+      "id": "policy",
+      "label": "Safety/privacy review",
+      "sublabel": "Deny, approve scope or abstain",
+      "type": "security"
+    },
+    {
+      "id": "review",
+      "label": "HITL / delivery",
+      "sublabel": "Approved terminal outcome",
+      "type": "external"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Proposed trust boundary",
+      "wraps": [
+        "coord",
+        "retrieve",
+        "compose",
+        "verifier",
+        "policy"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "fsm-coord",
+      "from": "fsm",
+      "to": "coord",
+      "label": "task ticket"
+    },
+    {
+      "id": "coord-retrieve",
+      "from": "coord",
+      "to": "retrieve",
+      "label": "read only"
+    },
+    {
+      "id": "retrieve-compose",
+      "from": "retrieve",
+      "to": "compose",
+      "label": "evidence"
+    },
+    {
+      "id": "compose-verifier",
+      "from": "compose",
+      "to": "verifier",
+      "label": "claims"
+    },
+    {
+      "id": "verifier-policy",
+      "from": "verifier",
+      "to": "policy",
+      "label": "findings"
+    },
+    {
+      "id": "policy-review",
+      "from": "policy",
+      "to": "review",
+      "label": "if allowed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Proposed behavior",
+      "items": [
+        "Start sequential. ReAct can suggest one bounded corrective action. Required-worker failure or disagreement triggers abstention or human review."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Target EpiSetu system · proposed",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/target-runtime.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "actor",
+      "label": "Authorized caller",
+      "sublabel": "Telegram-facing boundary",
+      "type": "external"
+    },
+    {
+      "id": "gate",
+      "label": "Identity and policy",
+      "sublabel": "Consent, ACL, urgent route",
+      "type": "security"
+    },
+    {
+      "id": "fsm",
+      "label": "TypeScript workflows",
+      "sublabel": "Explicit state and approvals",
+      "type": "backend"
+    },
+    {
+      "id": "vault",
+      "label": "Patient-data vault",
+      "sublabel": "Revisioned private store",
+      "type": "database"
+    },
+    {
+      "id": "queue",
+      "label": "Queue and scheduler",
+      "sublabel": "Outbox and opaque job refs",
+      "type": "messagebus"
+    },
+    {
+      "id": "workers",
+      "label": "Independent workers",
+      "sublabel": "OCR and approved inference",
+      "type": "backend"
+    },
+    {
+      "id": "corpus",
+      "label": "Approved corpus",
+      "sublabel": "Evidence retrieval",
+      "type": "database"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Proposed trust boundary",
+      "wraps": [
+        "queue",
+        "workers"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "actor-gate",
+      "from": "actor",
+      "to": "gate",
+      "label": "request"
+    },
+    {
+      "id": "gate-fsm",
+      "from": "gate",
+      "to": "fsm",
+      "label": "allowed"
+    },
+    {
+      "id": "fsm-vault",
+      "from": "fsm",
+      "to": "vault",
+      "label": "scoped CAS"
+    },
+    {
+      "id": "fsm-queue",
+      "from": "fsm",
+      "to": "queue",
+      "label": "outbox"
+    },
+    {
+      "id": "queue-workers",
+      "from": "queue",
+      "to": "workers",
+      "label": "lease"
+    },
+    {
+      "id": "workers-corpus",
+      "from": "workers",
+      "to": "corpus",
+      "label": "eligible spans"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Proposed behavior",
+      "items": [
+        "Heavy workers deploy independently. Current provider egress stays denied.",
+        "Review and content-free audit precede protected delivery or writes."
+      ]
+    }
+  ]
+}

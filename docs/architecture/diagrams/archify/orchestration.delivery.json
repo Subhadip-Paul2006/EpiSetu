@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "60fca3f5-aa47-454c-8bd3-58bc14fe348a",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\orchestration.json",
+  "output": "D:\\EpiSetu\\docs\\architecture\\diagrams\\archify\\orchestration.html",
+  "specification": {
+    "sha256": "f535f4bd89f951d2f77615de326834b9a30c36b4fc93a470fb86e9e5a5630f38",
+    "bytes": 2539
+  },
+  "artifact": {
+    "sha256": "563076b7f58850a7d1d304f437f040376d2fe02283bdded30f808a153563280e",
+    "bytes": 938851
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Current EpiSetu runtime",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/current-runtime.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Subhadip-Paul2006/EpiSetu.git",
+      "revision": "e2b66302cf4c3bef3da912c3a4761a0955cbccfa"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "update",
+      "label": "Telegram update",
+      "sublabel": "Platform input",
+      "type": "external"
+    },
+    {
+      "id": "handlers",
+      "label": "TypeScript handlers",
+      "sublabel": "handleMessage / handleCallback",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/handlers/message.ts",
+          "line": 1,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "label": "createOnboarding",
+      "sublabel": "Consent and callback freshness",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/lib/onboarding.ts",
+          "line": 73,
+          "end_line": 100
+        }
+      ],
+      "href": "privacy.html"
+    },
+    {
+      "id": "sqlite",
+      "label": "TelegramRepository",
+      "sublabel": "Onboarding schema only",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/schema.ts",
+          "line": 1,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "suite",
+      "label": "Node phase tests",
+      "sublabel": "Independent synthetic entry points",
+      "type": "external",
+      "sources": [
+        {
+          "path": "package.json",
+          "line": 7,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "domains",
+      "label": "Local domain services",
+      "sublabel": "Medication, prescription, journal",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/lib/journal/service.ts",
+          "line": 20,
+          "end_line": 32
+        }
+      ],
+      "href": "prescription.html"
+    },
+    {
+      "id": "memory",
+      "label": "Synthetic stores",
+      "sublabel": "Patient-scoped versioned CAS",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/lib/security/synthetic-revisions.ts",
+          "line": 11,
+          "end_line": 33
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Local trust boundary",
+      "wraps": [
+        "domains",
+        "memory"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "update-handlers",
+      "from": "update",
+      "to": "handlers",
+      "label": "update"
+    },
+    {
+      "id": "handlers-onboarding",
+      "from": "handlers",
+      "to": "onboarding",
+      "label": "dispatch"
+    },
+    {
+      "id": "onboarding-sqlite",
+      "from": "onboarding",
+      "to": "sqlite",
+      "label": "state CAS"
+    },
+    {
+      "id": "suite-domains",
+      "from": "suite",
+      "to": "domains",
+      "label": "call"
+    },
+    {
+      "id": "domains-memory",
+      "from": "domains",
+      "to": "memory",
+      "label": "CAS"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Local behavior",
+      "items": [
+        "The handler path and domain-test path are separate. Telegram cloud remains waitlisted."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Citation verification and HITL · proposed",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/citations.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "draft",
+      "label": "Constrained draft",
+      "sublabel": "Claim-to-span references",
+      "type": "backend"
+    },
+    {
+      "id": "verify",
+      "label": "Independent verifier",
+      "sublabel": "Version, span and support",
+      "type": "security"
+    },
+    {
+      "id": "gate",
+      "label": "Delivery policy",
+      "sublabel": "Recheck consent and scope",
+      "type": "security"
+    },
+    {
+      "id": "human",
+      "label": "Authorized reviewer",
+      "sublabel": "Revision-bound approval",
+      "type": "external"
+    },
+    {
+      "id": "serve",
+      "label": "Permitted response",
+      "sublabel": "Record outcome and audit",
+      "type": "backend"
+    },
+    {
+      "id": "stop",
+      "label": "Abstain or pending",
+      "sublabel": "Conflict, outage, missing approval",
+      "type": "security"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Proposed trust boundary",
+      "wraps": [
+        "verify",
+        "gate"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "draft-verify",
+      "from": "draft",
+      "to": "verify",
+      "label": "claims + spans"
+    },
+    {
+      "id": "verify-gate",
+      "from": "verify",
+      "to": "gate",
+      "label": "supported"
+    },
+    {
+      "id": "verify-stop",
+      "from": "verify",
+      "to": "stop",
+      "label": "unsupported"
+    },
+    {
+      "id": "gate-human",
+      "from": "gate",
+      "to": "human",
+      "label": "if required"
+    },
+    {
+      "id": "human-serve",
+      "from": "human",
+      "to": "serve",
+      "label": "approved"
+    },
+    {
+      "id": "gate-serve",
+      "from": "gate",
+      "to": "serve",
+      "label": "safe scope"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Proposed behavior",
+      "items": [
+        "Human denial or timeout keeps the action pending or ends in abstention. Every material claim must be supported."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Synthetic journal lifecycle",
+    "locale": "en",
+    "output": "docs/architecture/diagrams/archify/journals.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Subhadip-Paul2006/EpiSetu.git",
+      "revision": "e2b66302cf4c3bef3da912c3a4761a0955cbccfa"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "input",
+      "label": "Patient report",
+      "sublabel": "Seizure, sleep or side effect",
+      "type": "external",
+      "sources": [
+        {
+          "path": "src/lib/journal/domain.ts",
+          "line": 7,
+          "end_line": 42
+        }
+      ]
+    },
+    {
+      "id": "draft",
+      "label": "Versioned draft",
+      "sublabel": "Start / save / correct",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/lib/journal/service.ts",
+          "line": 60,
+          "end_line": 78
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Review",
+      "sublabel": "Checks report status",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/lib/journal/service.ts",
+          "line": 78,
+          "end_line": 90
+        }
+      ]
+    },
+    {
+      "id": "confirmed",
+      "label": "Confirmed report",
+      "sublabel": "Meaningful observation required",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/lib/journal/service.ts",
+          "line": 82,
+          "end_line": 94
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "label": "RevisionStore",
+      "sublabel": "CAS history and erasure",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/lib/security/synthetic-revisions.ts",
+          "line": 11,
+          "end_line": 33
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "label": "Cancelled draft",
+      "sublabel": "Incomplete entry terminal",
+      "type": "backend"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Local trust boundary",
+      "wraps": [
+        "draft",
+        "review",
+        "confirmed"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "input-draft",
+      "from": "input",
+      "to": "draft",
+      "label": "reported text"
+    },
+    {
+      "id": "draft-review",
+      "from": "draft",
+      "to": "review",
+      "label": "review"
+    },
+    {
+      "id": "review-confirmed",
+      "from": "review",
+      "to": "confirmed",
+      "label": "confirm"
+    },
+    {
+      "id": "confirmed-store",
+      "from": "confirmed",
+      "to": "store",
+      "label": "append"
+    },
+    {
+      "id": "draft-cancel",
+      "from": "draft",
+      "to": "cancel",
+      "label": "cancel"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Local behavior",
+      "items": [
+        "A correction appends a new draft. Prior confirmed revision stays visible. Delete erases payloads and leaves a replay tombstone."
+      ]
+    }
+  ]
+}
