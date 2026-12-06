@@ -1,5 +1,7 @@
 # Safety case
 
+Phase 2 adds a local operation allowlist with denial of diagnosis, medication advice, individualized risk, emergency triage and other unsupported clinical operations. The gate evaluates typed operation identifiers. See the [Phase 2 report](../governance/PHASE_2_IMPLEMENTATION_REPORT.md).
+
 **Claim:** this documentation describes safeguards and gaps; it does not establish clinical safety. Do not use the prototype for care decisions. The Python deterministic checker is narrow and unvalidated. Phase 1 TypeScript handlers do not classify free text, call a model, persist clinical content, or provide treatment guidance. They return a provisional non-diagnostic notice for non-command text and uploads; no clinician-reviewed emergency detection or translation exists.
 
 | Hazard | Existing evidence / mitigation | Verification gap / residual risk |
