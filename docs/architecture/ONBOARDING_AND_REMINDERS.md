@@ -12,3 +12,4 @@
 The scheduler owns due times, named time zone and DST policy, acknowledgements, snooze, bounded retries, quiet hours, cancellation, idempotency, escalation preferences, delivery failures, history, and outage recovery. Notification delivery is not evidence that medication was taken. Wake and meal workflows may change conversational presentation only; they cannot silently delay or suppress a clinician-confirmed medication schedule. Food-related reminders follow confirmed instructions. Never advise doubling a missed dose. A durable remote scheduler and queue must be evaluated; Telegram native cron is unverified.
 
 See [privacy](../security/PRIVACY_AND_THREAT_MODEL.md), [safety](../clinical/SAFETY_CASE.md), and [roadmap](../product/ROADMAP.md).
+The [Phase 3 local report](../governance/PHASE_3_IMPLEMENTATION_REPORT.md) describes the synthetic medication workflow and reminder state machine. Durable dispatch and production notifications remain pending.

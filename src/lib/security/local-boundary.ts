@@ -12,6 +12,7 @@ export interface LocalRequest {
   payload?: { text: string; classification: Classification; known?: KnownIdentifiers };
 }
 const permissions: Partial<Record<Decision["operation"], Permission>> = {
+  medication_draft: "medication:draft", medication_review: "medication:review", synthetic_reminder: "reminder:synthetic",
   profile_read: "profile:read", profile_update: "profile:update",
   synthetic_process: "synthetic:process", privacy_inspect: "privacy:inspect",
   access_check: "privacy:inspect", eligibility_check: "privacy:inspect",
@@ -35,7 +36,8 @@ export async function evaluateLocal(
     if (decision.outcome === "ALLOW" && permission) {
       const reason = accessReason(await resolve(), permission, now);
       if (reason !== "AUTHORIZED") decision = decide(decision.operation, "DENY", reason);
-      else if (decision.operation === "synthetic_process" || decision.operation === "privacy_inspect") {
+      else if (decision.operation === "synthetic_process" || decision.operation === "privacy_inspect"
+          || (decision.operation === "medication_draft" && request.payload)) {
         const payload = request.payload;
         if (!payload) decision = decide(decision.operation, "ABSTAIN", "MISSING_PAYLOAD");
         else {
