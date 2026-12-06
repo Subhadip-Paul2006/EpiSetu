@@ -1,5 +1,7 @@
 # Current system architecture
 
+[Graphify](GRAPHIFY_DEVELOPER_TOOLING.md) is a developer-side index of this source tree. The executable paths below use the TypeScript application and its own storage interfaces.
+
 ## Executable paths
 
 - **Telegram onboarding.** [Message handler](../../src/handlers/message.ts) and [callback handler](../../src/handlers/callback_query.ts) each construct `createOnboarding(new TelegramRepository())`. The [transport](../../src/lib/telegram-transport.ts) maps replies to the SDK and acknowledges callbacks. [Onboarding](../../src/lib/onboarding.ts) validates the private-chat actor, command and callback freshness, controls consent and profile transitions, and localizes replies. The [repository](../../src/lib/telegram-repository.ts) uses parameterized versioned operations against the minimal [onboarding schema](../../src/schema.ts). The test suite substitutes memory and local fixtures. Detailed domain operations are independent entry points.

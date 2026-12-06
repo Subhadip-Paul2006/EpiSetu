@@ -11,6 +11,7 @@ Start with the executable system, then follow the target and implementation gate
 | [Data and evidence](DATA_AND_EVIDENCE_ARCHITECTURE.md) | Versioning, citations, retention and cross-store boundaries |
 | [Responsibility matrix](COMPONENT_RESPONSIBILITY_MATRIX.md) | Inputs, outputs, implementation, dependencies, failure, privacy, phase and verification |
 | [Architecture decisions](ARCHITECTURE_DECISIONS.md) | Options, open decisions and reversal criteria |
+| [Graphify developer tooling](GRAPHIFY_DEVELOPER_TOOLING.md) | Local query, impact and refresh workflow. Archify diagrams document architecture and GraphRAG remains proposed. |
 | [Roadmap and acceptance gates](../product/ROADMAP.md#architecture-delivery-gates) | Dependencies and phase ownership |
 
 The [system overview](SYSTEM_ARCHITECTURE.md), [RAG baseline](HYBRID_RAG.md), [workflow notes](AGENT_WORKFLOW.md), [onboarding and reminders](ONBOARDING_AND_REMINDERS.md), [data and FHIR](DATA_MODEL_AND_FHIR.md), [model options](MODEL_RUNTIME_MATRIX.md), [MCP/A2A](MCP_AND_A2A.md) and [Python mapping](LEGACY_PYTHON_MAPPING.md) provide supporting context.

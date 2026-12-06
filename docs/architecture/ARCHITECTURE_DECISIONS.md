@@ -12,3 +12,7 @@
 
 Keep open choices open until evidence, licensing, cost and privacy reviews are complete. [Decision log](../governance/DECISION_LOG.md) · [Model runtime matrix](MODEL_RUNTIME_MATRIX.md)
 
+## Developer navigation
+
+Use Graphify's local AST index for scoped discovery and impact analysis. Retain direct source verification and Archify for authored explanations. Evaluate additional runtime services or hooks only if measured workflow gains justify maintenance and privacy costs. [Local tooling](GRAPHIFY_DEVELOPER_TOOLING.md)
+

@@ -11,5 +11,13 @@ EpiSetu (Epilepsy Setu / Epilepsy Bridge) is a proposed multilingual, voice-enab
 - Update relevant docs and status labels when behavior, intended use, data flow, safety, or external evidence changes. Verify links and claims. Use bounded specialist agents or skills for review only when useful; the primary agent owns integration, and agents never make clinical decisions or bypass gates.
 - Preserve existing work. Do not commit, push, deploy, provision services, install dependencies, download weights, or use real patient data for docs work.
 
+## Graphify context-efficient development workflow
+
+- Primary and task-specific Codex agents use the project-local `$graphify` skill for broad codebase discovery, cross-module edits, dependency and security investigations. For a trivial known file, inspect the file directly.
+- Use `./scripts/graphify-safe.ps1 query "exactSymbol relevantConcept"` first when the local graph is current. Narrow with `explain` or `path`. For shared code use `affected "exactSymbol" --depth 3`.
+- Read the source and tests for the relevant paths. Verify security, consent, privacy and domain behavior directly. A graph relationship can be incomplete, inferred or ambiguous. When symbols are missing or Graphify is unavailable, fall back to scoped `rg` and source inspection.
+- Keep graph output local and compact. Reserve the full report for architecture audits. Refresh manually after meaningful source changes and after pulls. Use only the wrapper with local AST extraction, disabled model backend and disabled query logging. Keep patient material, secrets and generated tooling out of the graph.
+- Graphify helps navigate the code. Archify describes system architecture. Future GraphRAG would use an approved evidence corpus. External provider egress remains denied. See [Graphify tooling](docs/architecture/GRAPHIFY_DEVELOPER_TOOLING.md) and [Archify diagrams](docs/architecture/README.md#interactive-diagrams).
+
 ## Done criteria
 Report exact changes, checks actually run, unresolved evidence, and repository status. Do not report unrun tests as passing. Read [safety](docs/clinical/SAFETY_CASE.md), [evaluation](docs/evaluation/EVALUATION_STRATEGY.md), and [development](docs/operations/LOCAL_DEVELOPMENT.md) for detail.

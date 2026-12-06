@@ -14,3 +14,4 @@ data/private/
 .tgcloud/
 /tgcloud/
 node_modules/
+/graphify-out/

@@ -2,6 +2,8 @@
 
 **Status: PROPOSED.** [Current implementation](CURRENT_SYSTEM_ARCHITECTURE.md) identifies executable boundaries.
 
+Future GraphRAG would use the approved evidence corpus. The [Graphify developer graph](GRAPHIFY_DEVELOPER_TOOLING.md) indexes local code for development, and the [Archify diagrams](README.md#interactive-diagrams) describe the architecture.
+
 | Boundary | Proposed design |
 |---|---|
 | Telegram application | Validate platform sender, private context and callback freshness. Send minimal replies and opaque job references. Keep SDK wiring and limited onboarding storage separate from clinical data. |
