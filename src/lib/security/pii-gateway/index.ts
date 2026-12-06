@@ -34,7 +34,10 @@ export function inspectAndRedact(text: string, declared: Classification, known: 
       findings.push({ category, start: match.index, end: match.index + match[0].length, action });
     }
   };
-  for (const [category, pattern] of rules) scan(category, pattern, digits, category === "secret" ? "block" : "redact");
+  for (const [category, pattern] of rules) {
+    if (category === "email" && !digits.includes("@")) continue;
+    scan(category, pattern, digits, category === "secret" ? "block" : "redact");
+  }
   let contextValid = known !== null && typeof known === "object";
   for (const key of ["names", "addresses", "externalIds", "phonesAndEmails"] as const) {
     const values = known?.[key];

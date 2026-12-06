@@ -23,4 +23,6 @@ Phase 1 local Node tests exist in `tests/onboarding.test.mjs`; other cases remai
 | T-LOAD-01 | Ten simultaneous synthetic conversations and separate heavy-job load | Ten isolated in-memory flows pass; no cloud load or heavy-job test |
 | T-VOICE-01 | EN/HI/BN STT/TTS and code-mixed meaning/pronunciation | Missing |
 
+Phase 4 fixture coverage includes exact spans, wrong-region claims, missing and disputed fields, clarification and attested Phase 3 handoff. Phase 5 coverage includes multilingual narratives, DST, corrections, deletion, access and audit failures, and ten concurrent synthetic patients. See the [Phase 4 report](../governance/PHASE_4_IMPLEMENTATION_REPORT.md) and [Phase 5 report](../governance/PHASE_5_IMPLEMENTATION_REPORT.md).
+
 See [strategy](EVALUATION_STRATEGY.md) and [development](../operations/LOCAL_DEVELOPMENT.md).

@@ -1,7 +1,7 @@
 import type { ConsentStatus } from "../types.js";
 
 export type Permission = "profile:read" | "profile:update" | "synthetic:process" | "privacy:inspect"
-  | "medication:draft" | "medication:review" | "reminder:synthetic";
+  | "prescription:process" | "prescription:review" | "journal:read" | "journal:write" | "journal:delete" | "medication:draft" | "medication:review" | "reminder:synthetic";
 // Supplied by a trusted server-side resolver on every invocation.
 export interface AccessContext {
   actorId: string;

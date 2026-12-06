@@ -10,11 +10,17 @@ type Command =
   | { kind: "preview" | "queue"; version: number; local: string; zone: string; retry: RetryPolicy }
   | { kind: "sent" | "failed" | "taken" | "not_taken" | "cancel" | "snooze" | "follow_up"; jobId: string; attempt: number };
 
+export interface TrustedInstructionAttestation {
+  recordId: string;
+  version: number;
+}
+
 export interface MedicationScope {
   access: AccessContext;
   known?: KnownIdentifiers;
   // Trusted synthetic attestation tied to the exact candidate revision.
-  verifiedInstruction?: { recordId: string; version: number };
+  verifiedInstruction?: TrustedInstructionAttestation;
+  verifiedPrescriptionHandoff?: { recordId: string; entry: ManualEntry };
   verifiedOccurrence?: { recordId: string; version: number; local: string; zone: string };
 }
 const textFields = ["name", "strength", "dose", "frequency", "timing", "route", "duration", "additional", "sourceReference"] as const;
@@ -65,9 +71,19 @@ export function createMedicationService(
       }
       const state = await store.read(patient);
       const current = state.records.filter(record => record.id === recordId).at(-1);
+      const reservedDraft = command.kind === "draft" && !current && recordId.startsWith("rx-");
+      const matchesHandoff = (candidate: MedicationScope | null) => {
+        const handoff = candidate?.verifiedPrescriptionHandoff;
+        return handoff?.recordId === recordId && entry &&
+          (Object.keys(entry) as (keyof ManualEntry)[]).every(key => entry[key] === handoff.entry[key]);
+      };
+      if (reservedDraft && !matchesHandoff(scope)) return rejected;
       const commit = async (next: PatientState) => {
         // Reload authorization before the atomic write, including resumed calls.
         const fresh = await resolve();
+        if (reservedDraft && !matchesHandoff(fresh)) return rejected;
+        if (command.kind === "confirm" && (fresh?.verifiedInstruction?.recordId !== recordId ||
+            fresh.verifiedInstruction.version !== command.version)) return rejected;
         if (!fresh || fresh.access.patientId !== patient ||
             (await evaluateLocal({ operation }, async () => fresh.access, audit, clock)).decision.outcome !== "ALLOW") return rejected;
         return await store.compareAndSet(patient, state.revision, { ...next, revision: state.revision + 1 })

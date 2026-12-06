@@ -1,5 +1,6 @@
 export const POLICY_VERSION = "phase2-v1";
 export const OPERATIONS = [
+  "prescription_process", "prescription_review", "journal_read", "journal_write", "journal_delete",
   "medication_draft", "medication_review", "synthetic_reminder",
   "onboarding", "consent", "language", "profile_read", "profile_update", "synthetic_process", "privacy_inspect",
   "access_check", "security_diagnostics", "eligibility_check", "diagnosis", "seizure_classification",
@@ -18,6 +19,7 @@ export function decide(operation: Operation | "unknown", outcome: Outcome, reaso
 export function safetyDecision(input: unknown) {
   const operation = OPERATIONS.find(value => value === input) ?? "unknown";
   switch (operation) {
+    case "prescription_process": case "prescription_review": case "journal_read": case "journal_write": case "journal_delete":
     case "medication_draft": case "medication_review": case "synthetic_reminder":
       return decide(operation, "ALLOW", "LOCAL_SCOPE");
     case "onboarding": case "consent": case "language": case "profile_read": case "profile_update":

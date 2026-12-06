@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-Phase 1 adds local TypeScript `src/` code compiled to ignored `tgcloud/` JavaScript: message and callback-query handlers; deterministic command routing; consent-first onboarding; provisional English/Hindi/Bengali text; an in-memory repository tested with synthetic Telegram-shaped updates; and a Telegram SQLite adapter using documented SDK query/raw-parameter APIs. No cloud execution, schema migration, persistence after a real platform restart, or concurrency guarantee has been verified. The existing Python reference scaffold retains its Pydantic `SeizureLog`, narrow deterministic safety rules and wrapper, FTS5 helper, draft FHIR serializers, and three synthetic examples. There is no clinical store, model adapter, full agent graph, dense index, profile validator, or deployment.
+The TypeScript build emits local JavaScript to ignored `tgcloud/`. The Telegram handlers run consent-first onboarding with provisional English/Hindi/Bengali text. Separate callable domain services implement Phase 2 access/privacy policies, Phase 3 synthetic medication/reminders, Phase 4 fixture-backed prescription review and Phase 5 journals. Prescription candidates and each journal kind use separate in-memory revision stores. Telegram SQLite is scoped to onboarding. Vault, durable scheduler, real inference and cloud execution remain pending. The Python reference scaffold is preserved. [Phase 4 report](../governance/PHASE_4_IMPLEMENTATION_REPORT.md) · [Phase 5 report](../governance/PHASE_5_IMPLEMENTATION_REPORT.md)
 
 ## Target direction — PROPOSED, not implemented
 

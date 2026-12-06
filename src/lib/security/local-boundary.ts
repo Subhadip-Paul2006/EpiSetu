@@ -13,6 +13,8 @@ export interface LocalRequest {
 }
 const permissions: Partial<Record<Decision["operation"], Permission>> = {
   medication_draft: "medication:draft", medication_review: "medication:review", synthetic_reminder: "reminder:synthetic",
+  prescription_process: "prescription:process", prescription_review: "prescription:review",
+  journal_read: "journal:read", journal_write: "journal:write", journal_delete: "journal:delete",
   profile_read: "profile:read", profile_update: "profile:update",
   synthetic_process: "synthetic:process", privacy_inspect: "privacy:inspect",
   access_check: "privacy:inspect", eligibility_check: "privacy:inspect",
@@ -24,6 +26,8 @@ export async function evaluateLocal(
   resolve: () => Promise<AccessContext | null>,
   audit: (event: AuditEvent) => void | Promise<void>,
   clock: () => number = Date.now,
+  exactTexts: readonly string[] = [],
+  known?: KnownIdentifiers,
 ) {
   let decision = decide("unknown", "DENY", "POLICY_ERROR");
   let inspection: ReturnType<typeof inspectAndRedact> | undefined;
@@ -47,6 +51,10 @@ export async function evaluateLocal(
         }
       }
     }
+    if (decision.outcome === "ALLOW" && exactTexts.some(text => {
+      const check = inspectAndRedact(text, "SENSITIVE_HEALTH", known);
+      return !check.complete || check.findings.length !== 0;
+    })) decision = decide(decision.operation, "DENY", "EXACT_TEXT_INSPECTION_FAILED");
   } catch {
     decision = decide(decision.operation, "DENY", "POLICY_ERROR");
   }
