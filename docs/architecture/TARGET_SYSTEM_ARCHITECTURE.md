@@ -1,5 +1,7 @@
 # Target system architecture
 
+Phase 6A verifies the local router and synthetic workflows. Live scope resolution, storage and worker dispatch require separately approved adapters. [Integration evidence](../governance/PHASE_6A_IMPLEMENTATION_REPORT.md)
+
 **Status: PROPOSED.** [Current implementation](CURRENT_SYSTEM_ARCHITECTURE.md) identifies executable boundaries.
 
 Future GraphRAG would use the approved evidence corpus. The [Graphify developer graph](GRAPHIFY_DEVELOPER_TOOLING.md) indexes local code for development, and the [Archify diagrams](README.md#interactive-diagrams) describe the architecture.
