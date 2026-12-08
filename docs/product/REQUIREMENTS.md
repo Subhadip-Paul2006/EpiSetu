@@ -1,5 +1,7 @@
 # Product requirements
 
+Phase 6A adds a deterministic application router and local protected conversation tests. Live Telegram composition exposes onboarding and help while protected capture is disabled. See the [Phase 6A report](../governance/PHASE_6A_IMPLEMENTATION_REPORT.md).
+
 Acceptance criteria describe future verification. Phase 1 synthetic onboarding tests exist; clinical, cloud and later-feature evidence remains absent.
 
 | ID | Requirement / rationale | Acceptance / dependency | Status | Verification |
