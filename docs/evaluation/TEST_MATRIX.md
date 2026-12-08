@@ -1,5 +1,7 @@
 # Test matrix
 
+Phase 6A runs Telegram-shaped onboarding and protected workflow journeys, callback replay, message deduplication, cancellation, CAS conflicts, cross-patient isolation, consent withdrawal and restart. The local module verifier checks the onboarding-only composition. Real Telegram V8 and durable recovery are pending. [Phase 6A report](../governance/PHASE_6A_IMPLEMENTATION_REPORT.md)
+
 Local Node tests cover synthetic Phase 1–5 behavior. Clinical validity, cloud behavior and actual OCR accuracy require separate verification.
 
 | ID | Case | Evidence/status |
