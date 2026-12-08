@@ -1,5 +1,7 @@
 # Local development
 
+Run `npm run check` for the Phase 6A runtime preflight and full regression. After `npm run build`, run `node --test tests/phase6a.test.mjs` for the focused in-process Telegram transport harness. The default handler configuration is onboarding-only. [Synthetic workflow commands and boundaries](../governance/PHASE_6A_IMPLEMENTATION_REPORT.md)
+
 For cross-module navigation, [build and query the local Graphify index](../architecture/GRAPHIFY_DEVELOPER_TOOLING.md). The index is optional for running or testing EpiSetu.
 
 **Phase 1 local baseline:** Node.js 22.23.2 and npm 10.9.8 were available. `package.json` pins TypeScript 5.9.3 (Apache-2.0) as the only development dependency; `package-lock.json` makes installation reproducible. `tsconfig.json` enables strict checking and emits ES2022 JavaScript from `src/` to ignored `tgcloud/`. The [Node.js release page](https://nodejs.org/en/about/previous-releases) lists v22 as LTS; Telegram's [Serverless guide](https://core.telegram.org/bots/serverless/) documents Node 18+ for its CLI and a separate V8 runtime for bot modules. No Telegram CLI package, token, cloud project, formatter, linter or CI is configured.
