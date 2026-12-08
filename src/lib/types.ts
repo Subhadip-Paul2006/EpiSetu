@@ -32,6 +32,7 @@ export interface StateRepository {
 }
 
 export interface Message {
+  message_id?: number;
   from?: { id: number };
   chat: { id: number; type: string };
   text?: string;
