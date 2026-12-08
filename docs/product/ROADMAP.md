@@ -1,6 +1,6 @@
 # Proposed implementation roadmap
 
-Phase 0 documentation migration is recorded in the [migration report](../governance/MIGRATION_REPORT.md). Phases 1–5 have local synthetic implementations, with conditions on Phase 3 durability and Phase 4 inference. Telegram cloud verification remains pending. Phases 6–8 remain **PROPOSED**. Every phase uses synthetic or approved public data until separate clinical, security, privacy, ethics, and regulatory review permits otherwise.
+Phase 0 documentation migration is recorded in the [migration report](../governance/MIGRATION_REPORT.md). Phases 1–5 have local synthetic implementations, with conditions on Phase 3 durability and Phase 4 inference. Telegram cloud verification remains pending. Phase 6A has local synthetic integration. Phases 6B, 6C, 7 and 8 remain proposed. Every phase uses synthetic or approved public data until separate clinical, security, privacy, ethics, and regulatory review permits otherwise.
 
 | Phase | Scope and deliverable | Dependencies | Acceptance and test strategy | Safety gate and exclusions |
 |---|---|---|---|---|
@@ -11,7 +11,9 @@ Phase 0 documentation migration is recorded in the [migration report](../governa
 | 4 | Local BMP intake, evidence-backed synthetic prescription adapters and Phase 3 draft handoff | Real OCR and provider evidence pending | [Phase 4 report](../governance/PHASE_4_IMPLEMENTATION_REPORT.md) | Trusted clarification for ambiguity, separate instruction and occurrence attestation |
 | 4.5 | Labelled prescription fixture evaluation completed | Approved OCR runtime and artifact pending | [Evaluation report](../evaluation/PHASE_4_5_OCR_EVALUATION.md) | Real OCR accuracy remains unmeasured |
 | 5 | Local seizure-event, sleep and side-effect journal contracts | Consent, provenance and safety gates | [Phase 5 report](../governance/PHASE_5_IMPLEMENTATION_REPORT.md) | Patient-reported observations and deterministic sleep intervals |
-| 6 | Bounded evidence RAG and replaceable speech-to-text/text-to-speech | Approved corpus, provider privacy, model and storage evaluation | Retrieval/citation/abstention, prompt injection, pronunciation and language review | No fabricated citations or unsupported personalized advice |
+| 6A | Application workflow integration and Serverless readiness | Existing typed domains and local tooling | [Local implementation and tests](../governance/PHASE_6A_IMPLEMENTATION_REPORT.md) | Telegram handlers default to onboarding only |
+| 6B | Bounded evidence RAG | Approved corpus, permissions, provenance and ACL-aware lexical baseline | Citation support, abstention, injection and multilingual retrieval tests | Measure hybrid benefit before enabling |
+| 6C | Replaceable speech adapters | Consent, recording minimization and approved runtime | Per-language STT/TTS, correction and failure tests | Voice capture and processing remain proposed |
 | 7 | Authorized caregiver features, clinician review reports, future FHIR interoperability | Role/consent model, clinical review, exact guide/version | Delegation/revocation, export approval, terminology and profile-validator tests | No autonomous clinician decision or conformance claim |
 | 8 | Reliability, synthetic concurrency evaluation, clinical/security review, release decision | Earlier phase evidence; incident/backup plan | At least 10 simultaneous conversation load; separate heavy-job load, recovery, privacy and clinical protocol | Pilot/production remain blocked until governance and review; no automatic release |
 
@@ -22,9 +24,10 @@ See [requirements](REQUIREMENTS.md), [test matrix](../evaluation/TEST_MATRIX.md)
 | Milestone | Dependencies | Required evidence |
 |---|---|---|
 | Phases 1–5 synthetic foundation | Local TypeScript toolchain | Existing phase suites and [current status inventory](../architecture/CURRENT_SYSTEM_ARCHITECTURE.md) |
-| 6a approved evidence baseline | Source review, version metadata, ACL and lexical index | Multilingual recall, span support, no cross-scope evidence and abstention on missing or expired sources |
-| 6b measured retrieval enhancements | 6a baseline and approved inference boundaries | Stage ablations for dense, RRF, rewriting, correction, reranking and diversity. Document quality, latency and cost. Speech has a separate review gate. |
-| Optional 6c advanced methods | Demonstrated unsolved need after 6b | Independent cost/quality wins before enabling ColBERT, RAPTOR, GraphRAG, Self-RAG or bounded ReAct |
+| 6A local application integration | Phases 1–5 | Synthetic conversation journeys and local module checks |
+| 6B approved evidence baseline | Source review, version metadata, ACL and lexical index | Multilingual recall, span support, no cross-scope evidence and abstention on missing or expired sources |
+| Optional 6B retrieval enhancements | Lexical baseline and approved inference boundaries | Stage ablations for dense, RRF, rewriting, correction, reranking, diversity and advanced methods. Document quality, latency and cost. |
+| 6C voice | Approved adapters and recording policy | Per-language accuracy, correction, fallback and deletion tests |
 | 7 reviewed clinical integration | Trusted role and identity, scoped delegation and clinician identity | Revocation, version-bound review and interoperability validation for the chosen profile |
 | 8 reliability and release gates | Vault, hosted scheduler, approved environments and clinical/privacy review | Isolation, restore and deletion, replay and outage drills, synthetic concurrency and release approval |
 | Optional 8a agent specialization | Deterministic coordinator, independent verification and tool contracts | Measurable quality, latency or cost gain alongside bounded disagreement and worker-failure handling |
