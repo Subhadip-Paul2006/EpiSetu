@@ -24,7 +24,9 @@ export async function dispatchMessage(api: Api, bot: Bot, input: Message): Promi
 }
 export async function dispatchCallback(api: Api, bot: Bot, input: CallbackQuery): Promise<void> {
   const result = await bot.callback(input);
-  await api.answerCallbackQuery({ callback_query_id: input.id, text: result.text.slice(0, 180) });
+  await api.answerCallbackQuery(input.data?.startsWith("app:")
+    ? { callback_query_id: input.id }
+    : { callback_query_id: input.id, text: result.text.slice(0, 180) });
   const chat = input.message?.chat;
   if (chat?.type === "private" && input.from.id === chat.id) await send(api, chat.id, result);
 }
