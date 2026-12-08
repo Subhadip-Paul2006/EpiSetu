@@ -4,7 +4,8 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("../tgcloud/", import.meta.url));
-const expected = new Set(["schema.js", "handlers/message.js", "handlers/callback_query.js"]);
+const expected = new Set(["schema.js", "handlers/message.js", "handlers/callback_query.js",
+  "lib/application/router.js", "lib/application/workflows.js"]);
 const found = [];
 async function visit(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -26,7 +27,19 @@ for (const path of found) {
   }
   execFileSync(process.execPath, ["--check", path], { stdio: "pipe" });
   const source = await readFile(path, "utf8");
-  for (const match of source.matchAll(/(?:from\s*|import\s*\()\s*["']([^"']+)["']/g)) {
+  if (/\b(?:process\s*\.|Buffer\s*\.|require\s*\(|set(?:Interval|Timeout)\s*\(|__dirname\b|__filename\b)/.test(source)) {
+    throw new Error(`Unsupported Node or timer API in ${name}`);
+  }
+  if (/(?:[0-9]{7,16}:[A-Za-z0-9_-]{32,}|AIza[A-Za-z0-9_-]{35}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----)/.test(source)) {
+    throw new Error(`Potential credential in ${name}`);
+  }
+  if (name.startsWith("handlers/") && !/createApplication\(new TelegramRepository\(\)\)/.test(source)) {
+    throw new Error(`Handler must use the default onboarding-only composition: ${name}`);
+  }
+  if (name === "schema.js" && ([...source.matchAll(/\btable\(\s*["']([^"']+)["']/g)].map(match => match[1]).join() !== "onboarding")) {
+    throw new Error("Telegram schema must contain only onboarding");
+  }
+  for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)["']([^"']+)["']/g)) {
     const specifier = match[1];
     if (!specifier) continue;
     if (specifier === "sdk" || specifier.startsWith("sdk/")) continue;
